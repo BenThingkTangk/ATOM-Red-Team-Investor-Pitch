@@ -2,15 +2,15 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RED TEAM ATOM — Investor Pitch | Antimatter AI</title>
+<title>ATOM Red Team — Investor Pitch | Antimatter AI</title>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200;0,300;0,400;0,600;0,700;0,800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#020202;--fg:#f6f6fd;--accent:#696aac;--primary:#3e3f7e;--secondary:#a2a3e9;--tertiary:#c7c8f2;--laccent:#e3e3f8;--green:#00ff41;--red:#ff003c;--warn:#ffbe50;}
 *{box-sizing:border-box;margin:0;padding:0;}html{scroll-behavior:smooth;}
 body{background:var(--bg);color:var(--fg);font-family:"Plus Jakarta Sans",Arial,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased;}
 body::after{content:'';position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,.025) 2px,rgba(0,0,0,.025) 4px);pointer-events:none;z-index:9999;}
-nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:.9rem 2rem;display:flex;align-items:center;justify-content:space-between;background:rgba(2,2,2,.88);backdrop-filter:blur(20px);border-bottom:1px solid rgba(105,106,172,.25);}
-.nav-brand{font-size:1rem;font-weight:700;font-family:"JetBrains Mono",monospace;}
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:.9rem 2rem;display:flex;align-items:center;justify-content:space-between;background:rgba(2,2,2,.85);backdrop-filter:blur(20px);border-bottom:1px solid rgba(105,106,172,.25);}
+.nav-brand{font-size:1rem;font-weight:700;font-family:"JetBrains Mono",monospace;color:var(--fg);}
 .nav-brand span{color:var(--secondary);}
 .btn-prime{display:inline-flex;align-items:center;gap:.4rem;background:linear-gradient(93.92deg,#8587e3 -13.51%,#4c4dac 40.91%,#696aac 113.69%);box-shadow:0 0 10px #696aac,inset 0 0 2px rgba(255,255,255,.61);padding:9px 22px;border-radius:40px;color:#fff;font-weight:600;font-size:.8rem;text-decoration:none;border:none;cursor:pointer;transition:all .3s;}
 .btn-prime:hover{box-shadow:0 0 28px #696aac,inset 0 0 6px rgba(255,255,255,.9);}
@@ -18,314 +18,275 @@ nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:.9rem 2rem;display:
 .btn-inv:hover{background:rgba(133,135,227,.08);}
 .tag{display:inline-block;padding:3px 12px;border-radius:40px;border:1px solid rgba(246,246,253,.14);background:rgba(246,246,253,.04);color:rgba(246,246,253,.55);font-size:.68rem;font-weight:500;letter-spacing:.04em;}
 .tag-a{background:rgba(105,106,172,.13);border-color:rgba(105,106,172,.35);color:var(--secondary);}
+.tag-ok{background:rgba(0,200,110,.1);border-color:rgba(0,200,110,.28);color:#50dc90;}
 .section{position:relative;padding:5rem 2rem;overflow:hidden;}
 .w-main{width:100%;max-width:1400px;margin:0 auto;}
 .slabel{font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--secondary);margin-bottom:.5rem;font-family:"JetBrains Mono",monospace;}
-.section-title{font-size:clamp(1.8rem,3.5vw,3rem);font-weight:600;line-height:1.15;letter-spacing:-.02em;}
+.section-title{font-size:clamp(1.8rem,3.5vw,3rem);font-weight:600;line-height:1.2;letter-spacing:-.02em;padding-bottom:.1em;}
 .muted{color:rgba(246,246,253,.5);font-weight:300;}
-.gt{background:linear-gradient(135deg,var(--secondary),var(--tertiary),var(--laccent));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
-.hero-title{font-size:clamp(3rem,7vw,6rem);font-weight:300;letter-spacing:-.04em;line-height:.93;}
-.hero-title em{font-style:italic;font-weight:700;}
-.div{border:none;border-top:1px solid rgba(246,246,253,.06);}
-.card{background:rgba(246,246,253,.025);border:1px solid rgba(246,246,253,.08);border-radius:16px;padding:1.5rem;transition:all .3s;}
+.gt{background:linear-gradient(135deg,var(--secondary),var(--tertiary),var(--laccent));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;padding-bottom:.08em;display:inline-block;}
+.hero-title{font-size:clamp(2.8rem,6.5vw,6rem);font-weight:300;letter-spacing:-.04em;line-height:1.05;padding-bottom:.05em;}
+.hero-title em{font-style:italic;font-weight:700;display:inline-block;padding-bottom:.08em;}
+.card{background:rgba(246,246,253,.03);border:1px solid rgba(246,246,253,.09);border-radius:16px;padding:1.5rem;transition:all .3s;}
 .card:hover{border-color:rgba(162,163,233,.3);transform:translateY(-4px);}
+.div-line{border:none;border-top:1px solid rgba(246,246,253,.06);}
+/* KPI STRIP */
+.kpi-strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:1rem;}
+.kpi-card{background:rgba(246,246,253,.025);border:1px solid rgba(246,246,253,.08);border-radius:14px;padding:1.2rem;text-align:center;transition:all .3s;}
+.kpi-card:hover{border-color:rgba(162,163,233,.3);transform:translateY(-3px);}
+.kpi-num{font-size:1.8rem;font-weight:700;line-height:1.2;padding-bottom:.05em;display:block;background:linear-gradient(135deg,var(--secondary),var(--tertiary));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.kpi-num.g{background:linear-gradient(135deg,#00ff41,#50dc90);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.kpi-num.w{background:linear-gradient(135deg,var(--warn),#ffd580);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.kpi-label{font-size:.62rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:rgba(246,246,253,.5);margin-top:.2rem;}
+/* TIER CARDS */
+.tier-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1rem;}
+.tier-card{background:rgba(246,246,253,.025);border:1px solid rgba(246,246,253,.08);border-radius:16px;padding:1.5rem;transition:all .3s;cursor:pointer;position:relative;overflow:hidden;}
+.tier-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:0;transition:opacity .3s;}
+.tier-card:hover::before,.tier-card.active::before{opacity:1;}
+.tier-card:hover{border-color:rgba(105,106,172,.3);}
+.tier-card.active{border-color:rgba(105,106,172,.4);background:rgba(105,106,172,.06);}
+.tier-price{font-size:1.5rem;font-weight:700;line-height:1.2;padding-bottom:.05em;display:block;background:linear-gradient(135deg,var(--secondary),var(--tertiary));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.tier-detail{display:none;margin-top:1rem;padding-top:1rem;border-top:1px solid rgba(246,246,253,.07);}
+.tier-detail.open{display:block;}
+.tier-feature{font-size:.7rem;color:rgba(246,246,253,.55);padding:.25rem 0;border-bottom:1px solid rgba(246,246,253,.04);display:flex;justify-content:space-between;}
+.tier-feature span{color:var(--secondary);font-weight:600;}
+/* REVENUE BARS */
+.rev-chart{display:flex;align-items:flex-end;gap:.6rem;}
+.rev-col{display:flex;flex-direction:column;align-items:center;gap:.3rem;flex:1;}
+.rev-bar-wrap{width:100%;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;}
+.rev-bar{width:100%;border-radius:5px 5px 0 0;transition:height 1.2s cubic-bezier(.22,1,.36,1);}
+.rev-label{font-family:"JetBrains Mono",monospace;font-size:.62rem;color:rgba(246,246,253,.4);margin-top:.25rem;}
+/* CHESS */
+#chessBoard{aspect-ratio:1;width:100%;max-width:420px;border-radius:12px;overflow:hidden;border:1px solid rgba(105,106,172,.2);cursor:pointer;}
+#chessLog{height:160px;overflow-y:auto;background:rgba(6,4,18,.9);border:1px solid rgba(105,106,172,.15);border-radius:10px;padding:.8rem;font-family:"JetBrains Mono",monospace;font-size:.62rem;line-height:1.7;}
+#chessLog div{padding:.1rem 0;border-bottom:1px solid rgba(246,246,253,.03);}
+#pieceInfo{background:rgba(6,4,18,.8);border:1px solid rgba(105,106,172,.15);border-radius:10px;padding:.9rem;font-size:.72rem;color:rgba(246,246,253,.55);line-height:1.65;min-height:80px;}
+/* MOAT PILLARS */
+.moat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1rem;}
+.moat-card{background:rgba(105,106,172,.05);border:1px solid rgba(105,106,172,.15);border-radius:14px;padding:1.4rem;cursor:pointer;transition:all .3s;}
+.moat-card:hover{border-color:rgba(162,163,233,.35);background:rgba(105,106,172,.1);}
+.moat-card.open{border-color:rgba(162,163,233,.45);}
+.moat-body{display:none;margin-top:.8rem;padding-top:.8rem;border-top:1px solid rgba(105,106,172,.15);font-size:.73rem;color:rgba(246,246,253,.6);line-height:1.7;}
+.moat-body.open{display:block;}
+/* FOOTER */
 footer{border-top:1px solid rgba(246,246,253,.06);padding:4rem 2rem;text-align:center;position:relative;overflow:hidden;}
 .horizon{position:absolute;bottom:-80px;left:50%;transform:translateX(-50%);width:120%;height:200px;background:var(--primary);filter:blur(80px);border-radius:50%;opacity:.4;}
-.footer-text{font-size:.7rem;color:rgba(246,246,253,.25);line-height:1.9;max-width:900px;margin:0 auto;}
-
-/* CHESS BOARD */
-#chessSection{background:linear-gradient(180deg,#020202,#06041a 50%,#020202);}
-#chessBoard{width:100%;max-width:420px;aspect-ratio:1;border:2px solid rgba(105,106,172,.35);border-radius:8px;overflow:hidden;box-shadow:0 0 40px rgba(105,106,172,.2),0 0 80px rgba(62,63,126,.15);position:relative;flex-shrink:0;}
-.chess-cell{display:flex;align-items:center;justify-content:center;font-size:1.4rem;cursor:pointer;transition:all .25s;position:relative;}
-.chess-cell.dark{background:rgba(62,63,126,.35);}
-.chess-cell.light{background:rgba(20,18,48,.6);}
-.chess-cell.selected{background:rgba(105,106,172,.5)!important;box-shadow:inset 0 0 12px rgba(105,106,172,.5);}
-.chess-cell.valid-move{background:rgba(0,255,65,.15)!important;}
-.chess-cell.valid-move::after{content:'';position:absolute;width:28%;height:28%;border-radius:50%;background:rgba(0,255,65,.5);}
-.chess-cell.danger{background:rgba(255,0,60,.12)!important;}
-.chess-cell.checkmate-flash{animation:chkFlash 0.6s ease 3;}
-@keyframes chkFlash{0%,100%{background:rgba(255,0,60,.05);}50%{background:rgba(255,0,60,.3);}}
-.piece-label{position:absolute;bottom:2px;right:3px;font-size:.5rem;font-family:"JetBrains Mono",monospace;opacity:.5;color:var(--secondary);}
-
-/* TIER CARDS */
-.tier-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem;}
-.tier-card{background:rgba(246,246,253,.025);border:1px solid rgba(246,246,253,.08);border-radius:16px;padding:1.5rem;cursor:pointer;transition:all .35s;position:relative;overflow:hidden;}
-.tier-card::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(105,106,172,.04),transparent);opacity:0;transition:opacity .35s;}
-.tier-card:hover,.tier-card.active{border-color:rgba(162,163,233,.35);transform:translateY(-5px);}
-.tier-card:hover::after,.tier-card.active::after{opacity:1;}
-.tier-card.active{box-shadow:0 0 20px rgba(105,106,172,.15);}
-.tier-name{font-family:"JetBrains Mono",monospace;font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--secondary);margin-bottom:.3rem;}
-.tier-price{font-size:1.6rem;font-weight:700;line-height:1;background:linear-gradient(135deg,var(--secondary),var(--tertiary));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
-
-/* FINANCIAL TABLE */
-.fin-table{width:100%;border-collapse:separate;border-spacing:0 3px;font-size:.76rem;}
-.fin-table th{padding:.5rem .9rem;font-size:.6rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--secondary);background:rgba(105,106,172,.07);text-align:right;}
-.fin-table th:first-child{text-align:left;border-radius:8px 0 0 8px;}
-.fin-table th:last-child{border-radius:0 8px 8px 0;}
-.fin-table td{padding:.55rem .9rem;background:rgba(246,246,253,.025);color:rgba(246,246,253,.65);text-align:right;border-bottom:none;}
-.fin-table td:first-child{text-align:left;font-weight:500;color:rgba(246,246,253,.7);border-radius:8px 0 0 8px;}
-.fin-table td:last-child{border-radius:0 8px 8px 0;}
-.fin-table tr:hover td{background:rgba(105,106,172,.05);}
-.fin-table .highlight td{background:rgba(105,106,172,.1);color:var(--fg);font-weight:600;}
-.fin-table .highlight td:first-child{color:var(--secondary);}
-/* 5-YEAR CHART */
-.rev-bars{display:grid;grid-template-columns:repeat(5,1fr);gap:.8rem;height:180px;align-items:flex-end;}
-.rev-bar-col{display:flex;flex-direction:column;align-items:center;gap:.3rem;position:relative;}
-.rev-bar-wrap{width:100%;display:flex;gap:2px;align-items:flex-end;flex:1;}
-.rev-sub-bar{flex:1;border-radius:3px 3px 0 0;transition:height 1.3s cubic-bezier(.22,1,.36,1);}
-/* UNIT ECON */
-.ue-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:.9rem;}
-.ue-card{background:rgba(246,246,253,.03);border:1px solid rgba(246,246,253,.08);border-radius:14px;padding:1.2rem;text-align:center;transition:all .3s;}
-.ue-card:hover{border-color:rgba(162,163,233,.3);transform:translateY(-3px);}
-.ue-val{font-size:1.8rem;font-weight:700;line-height:1;background:linear-gradient(135deg,var(--secondary),var(--tertiary));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
-/* MOAT PILLARS */
-.moat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem;}
-.moat-card{background:rgba(246,246,253,.03);border:1px solid rgba(246,246,253,.09);border-radius:16px;padding:1.5rem;cursor:pointer;transition:all .3s;border-left:2px solid var(--accent);}
-.moat-card:hover{border-left-color:var(--secondary);transform:translateX(4px);}
-/* PROGRESS */
-.prog-row{display:flex;align-items:center;gap:.8rem;margin-bottom:.85rem;}
-.prog-label{min-width:160px;font-size:.75rem;color:rgba(246,246,253,.65);}
-.prog-track{flex:1;height:22px;background:rgba(246,246,253,.04);border-radius:5px;overflow:hidden;border:1px solid rgba(246,246,253,.06);}
-.prog-fill{height:100%;border-radius:5px;transition:width 1.3s cubic-bezier(.22,1,.36,1);display:flex;align-items:center;padding-left:8px;font-size:.62rem;font-weight:700;color:rgba(255,255,255,.7);font-family:"JetBrains Mono",monospace;}
 </style>
 </head>
 <body>
 
 <nav>
-  <div class="nav-brand">Antimatter <span>AI</span> <span style="color:rgba(246,246,253,.3);font-weight:300;">// RED TEAM ATOM</span></div>
+  <div class="nav-brand">Antimatter <span>AI</span> <span style="color:rgba(246,246,253,.3);font-weight:300;">// ATOM RED TEAM &mdash; INVESTOR PITCH</span></div>
   <div style="display:flex;align-items:center;gap:.7rem;">
-    <span style="font-family:'JetBrains Mono',monospace;font-size:.65rem;color:var(--accent);border:1px solid rgba(105,106,172,.3);padding:3px 10px;border-radius:4px;background:rgba(105,106,172,.07);">CONFIDENTIAL</span>
-    <a href="https://www.antimatterai.com/demos/atom-red-team" class="btn-prime">⬡ Live Demo</a>
+    <span style="font-family:'JetBrains Mono',monospace;font-size:.65rem;color:var(--green);border:1px solid rgba(0,255,65,.2);padding:3px 10px;border-radius:4px;background:rgba(0,255,65,.04);" id="liveClock">LIVE</span>
+    <a href="https://www.antimatterai.com/demos/atom-red-team" class="btn-prime">&#11041; Live Demo</a>
   </div>
 </nav>
 
 <!-- HERO -->
-<section style="position:relative;min-height:85vh;display:flex;align-items:center;overflow:hidden;padding:8rem 2rem 4rem;">
+<section style="position:relative;min-height:85vh;display:flex;align-items:center;overflow:hidden;padding:7rem 2rem 5rem;">
   <canvas id="heroCanvas" style="position:absolute;inset:0;width:100%;height:100%;"></canvas>
-  <div style="position:absolute;width:800px;height:600px;top:-150px;right:-200px;background:var(--primary);border-radius:50%;filter:blur(130px);opacity:.2;"></div>
-  <div style="position:absolute;width:400px;height:400px;bottom:-100px;left:-100px;background:rgba(105,106,172,.08);border-radius:50%;filter:blur(100px);"></div>
+  <div style="position:absolute;width:800px;height:600px;top:-200px;right:-200px;background:var(--primary);border-radius:50%;filter:blur(130px);opacity:.2;"></div>
+  <div style="position:absolute;width:600px;height:600px;bottom:-200px;left:-100px;background:rgba(105,106,172,.08);border-radius:50%;filter:blur(120px);"></div>
   <div class="w-main" style="position:relative;z-index:2;">
     <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:2rem;">
-      <span class="tag tag-a">Investor Brief</span>
-      <span class="tag">Series A</span>
+      <span class="tag tag-a">&#11041; Confidential</span>
+      <span class="tag">Series A Readiness</span>
       <span class="tag">April 2026</span>
-      <span class="tag" style="background:rgba(0,200,110,.08);border-color:rgba(0,200,110,.2);color:#50dc90;">$4.5M ARR Year 1</span>
+      <span class="tag tag-ok">PQC First-Mover</span>
     </div>
-    <h1 class="hero-title" style="margin-bottom:1.2rem;">
-      ATOM Red Team<br><em class="gt">is the only AI</em><br>red team that thinks<br><em style="font-style:italic;font-weight:700;color:var(--tertiary);">like an adversary.</em>
+    <h1 class="hero-title" style="margin-bottom:1.4rem;max-width:800px;">
+      The AI that<br><em class="gt">hacks your system</em><br>before they do.
     </h1>
-    <p style="font-size:1.05rem;max-width:600px;color:rgba(246,246,253,.55);font-weight:300;line-height:1.75;margin-bottom:2.5rem;">Agentic AI that continuously attacks your infrastructure using the same tactics nation-states use today — including post-quantum cryptographic attack vectors no competitor can test. Built by Antimatter AI.</p>
-    <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:3rem;">
-      <a href="https://www.antimatterai.com/demos/atom-red-team" class="btn-prime">⬡ See ATOM in Action →</a>
-      <a href="mailto:atom@antimatterai.com" class="btn-inv">Request Term Sheet</a>
-    </div>
-    <!-- KPI STRIP -->
-    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:.7rem;max-width:760px;">
-      <div style="background:rgba(246,246,253,.03);border:1px solid rgba(246,246,253,.08);border-radius:12px;padding:.9rem .8rem;text-align:center;">
-        <div style="font-size:1.6rem;font-weight:700;background:linear-gradient(135deg,var(--secondary),var(--tertiary));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;">$4.5M</div>
-        <div style="font-size:.58rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:rgba(246,246,253,.4);margin-top:.2rem;">ARR Year 1</div>
-      </div>
-      <div style="background:rgba(246,246,253,.03);border:1px solid rgba(246,246,253,.08);border-radius:12px;padding:.9rem .8rem;text-align:center;">
-        <div style="font-size:1.6rem;font-weight:700;background:linear-gradient(135deg,var(--secondary),var(--tertiary));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;">82%</div>
-        <div style="font-size:.58rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:rgba(246,246,253,.4);margin-top:.2rem;">Gross Margin</div>
-      </div>
-      <div style="background:rgba(246,246,253,.03);border:1px solid rgba(246,246,253,.08);border-radius:12px;padding:.9rem .8rem;text-align:center;">
-        <div style="font-size:1.6rem;font-weight:700;background:linear-gradient(135deg,var(--secondary),var(--tertiary));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;">36.9x</div>
-        <div style="font-size:.58rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:rgba(246,246,253,.4);margin-top:.2rem;">LTV:CAC</div>
-      </div>
-      <div style="background:rgba(246,246,253,.03);border:1px solid rgba(246,246,253,.08);border-radius:12px;padding:.9rem .8rem;text-align:center;">
-        <div style="font-size:1.6rem;font-weight:700;background:linear-gradient(135deg,var(--secondary),var(--tertiary));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;">120%</div>
-        <div style="font-size:.58rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:rgba(246,246,253,.4);margin-top:.2rem;">NRR</div>
-      </div>
-      <div style="background:rgba(246,246,253,.03);border:1px solid rgba(246,246,253,.08);border-radius:12px;padding:.9rem .8rem;text-align:center;">
-        <div style="font-size:1.6rem;font-weight:700;background:linear-gradient(135deg,var(--secondary),var(--tertiary));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;">11mo</div>
-        <div style="font-size:.58rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:rgba(246,246,253,.4);margin-top:.2rem;">CAC Payback</div>
-      </div>
+    <p style="font-size:1.1rem;max-width:580px;color:rgba(246,246,253,.55);font-weight:300;line-height:1.8;margin-bottom:2.5rem;">ATOM Red Team is the first agentic AI cybersecurity platform with native post-quantum cryptography testing &mdash; built for the quantum threat era. Autonomous. Continuous. Sovereign-deployable.</p>
+    <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+      <a href="#kpis" class="btn-prime">View Investment Thesis &darr;</a>
+      <a href="#chess" class="btn-inv">See ATOM vs Adversaries &darr;</a>
     </div>
   </div>
 </section>
 
-<hr class="div">
-
-<!-- ====== CHESS BOARD SECTION ====== -->
-<section class="section" style="padding:5rem 2rem;background:linear-gradient(180deg,#020202,#06041a,#020202);" id="chessSection">
+<!-- KPI STRIP -->
+<section id="kpis" style="padding:3rem 2rem;background:rgba(6,4,18,.7);border-top:1px solid rgba(105,106,172,.1);border-bottom:1px solid rgba(105,106,172,.1);">
   <div class="w-main">
-    <div class="slabel">Interactive Simulation</div>
-    <h2 class="section-title" style="margin-bottom:.5rem;">ATOM <span class="gt">checkmates</span> hackers</h2>
-    <p class="muted" style="font-size:.84rem;margin-bottom:.5rem;max-width:600px;">This isn't metaphor — it's how ATOM operates. White = ATOM. Black = adversary. ATOM analyzes every possible attack move and blocks it before it executes. Play the game to see how each piece maps to a real threat vector.</p>
-    <div style="display:flex;gap:3rem;flex-wrap:wrap;align-items:flex-start;margin-top:2rem;">
+    <div class="slabel" style="margin-bottom:1.5rem;">Year 1 Financial Highlights &mdash; Base Case</div>
+    <div class="kpi-strip">
+      <div class="kpi-card"><span class="kpi-num g">$4.5M</span><div class="kpi-label">MRR — Year 1</div></div>
+      <div class="kpi-card"><span class="kpi-num">82%</span><div class="kpi-label">Blended Gross Margin</div></div>
+      <div class="kpi-card"><span class="kpi-num w">~11 mo</span><div class="kpi-label">Cash Breakeven</div></div>
+      <div class="kpi-card"><span class="kpi-num">36.9x</span><div class="kpi-label">LTV : CAC Ratio</div></div>
+      <div class="kpi-card"><span class="kpi-num g">$922K</span><div class="kpi-label">Lifetime Value / Customer</div></div>
+      <div class="kpi-card"><span class="kpi-num">4.1 mo</span><div class="kpi-label">CAC Payback</div></div>
+      <div class="kpi-card"><span class="kpi-num">120%</span><div class="kpi-label">Net Revenue Retention</div></div>
+      <div class="kpi-card"><span class="kpi-num w">$48.6B</span><div class="kpi-label">Total Addressable Market</div></div>
+    </div>
+    <p style="font-size:.7rem;color:rgba(246,246,253,.25);margin-top:1rem;font-family:'JetBrains Mono',monospace;">* $4.5M MRR = exit Month 12 MRR ($375K) annualized &times; 12. Base case model. All figures USD.</p>
+  </div>
+</section>
+
+<hr class="div-line">
+
+<!-- PROBLEM / SOLUTION -->
+<section class="section" style="padding:4rem 2rem;">
+  <div class="w-main">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start;">
       <div>
-        <div id="chessBoard"></div>
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:.7rem;">
-          <div style="font-family:'JetBrains Mono',monospace;font-size:.62rem;color:rgba(246,246,253,.3);">← a–h  ↑ 1–8</div>
-          <div style="display:flex;gap:.5rem;">
-            <button onclick="chessReset()" class="btn-inv" style="font-size:.65rem;padding:5px 14px;">↺ Reset</button>
-            <button onclick="chessAutoPlay()" class="btn-prime" style="font-size:.65rem;padding:5px 14px;">⚡ ATOM Auto-Defeat</button>
+        <div class="slabel">The Problem</div>
+        <h2 class="section-title" style="margin-bottom:1.2rem;">The threat has <span class="gt">already arrived</span></h2>
+        <div style="display:flex;flex-direction:column;gap:.9rem;">
+          <div style="padding:1rem;border-left:3px solid rgba(255,60,60,.5);background:rgba(255,0,60,.04);border-radius:0 10px 10px 0;">
+            <div style="font-size:.78rem;font-weight:600;color:#ff9090;margin-bottom:.3rem;">&#9888; Harvest Now, Decrypt Later (HNDL)</div>
+            <div style="font-size:.72rem;color:rgba(246,246,253,.55);line-height:1.6;">Nation-states intercepting encrypted data today to decrypt with quantum computers in 2029&ndash;2033. Every RSA/ECC session in transit is already at risk.</div>
+          </div>
+          <div style="padding:1rem;border-left:3px solid rgba(255,190,80,.5);background:rgba(255,190,80,.03);border-radius:0 10px 10px 0;">
+            <div style="font-size:.78rem;font-weight:600;color:#ffbe50;margin-bottom:.3rem;">&#9889; AI-Powered Attack Automation</div>
+            <div style="font-size:.72rem;color:rgba(246,246,253,.55);line-height:1.6;">LLMs generate custom zero-day exploits, automate lateral movement, and bypass AI-based defenses. 78% increase in AI-generated attack code in 2025.</div>
+          </div>
+          <div style="padding:1rem;border-left:3px solid rgba(162,163,233,.4);background:rgba(105,106,172,.04);border-radius:0 10px 10px 0;">
+            <div style="font-size:.78rem;font-weight:600;color:var(--secondary);margin-bottom:.3rem;">&#128273; Broken PQC Deployments</div>
+            <div style="font-size:.72rem;color:rgba(246,246,253,.55);line-height:1.6;">Organizations deploy NIST FIPS 203/204/205 incorrectly, creating false confidence. No commercial tool exists to test these implementations&mdash;until ATOM.</div>
+          </div>
+          <div style="padding:1rem;border-left:3px solid rgba(255,60,60,.3);background:rgba(255,0,60,.025);border-radius:0 10px 10px 0;">
+            <div style="font-size:.78rem;font-weight:600;color:#ff9090;margin-bottom:.3rem;">&#128274; NSA CNSA 2.0 Compliance Mandate</div>
+            <div style="font-size:.72rem;color:rgba(246,246,253,.55);line-height:1.6;">2027: No PQC migration plan = DoD contract suspension. 2030: Full federal compliance required. ATOM is the only platform that validates CNSA 2.0 readiness.</div>
           </div>
         </div>
       </div>
-      <div style="flex:1;min-width:260px;">
-        <div id="chessPieceLegend" style="margin-bottom:1.2rem;">
-          <div class="slabel" style="margin-bottom:.7rem;">Piece Key — Click any piece on the board</div>
-          <div id="pieceInfo" style="background:rgba(105,106,172,.06);border:1px solid rgba(105,106,172,.2);border-radius:12px;padding:1.1rem;font-size:.76rem;color:rgba(246,246,253,.6);line-height:1.65;min-height:80px;">Select a piece on the board to see what threat vector it represents and how ATOM neutralizes it.</div>
-        </div>
-        <div id="chessLog" style="background:rgba(2,2,2,.8);border:1px solid rgba(246,246,253,.06);border-radius:12px;padding:1rem;height:200px;overflow-y:auto;font-family:'JetBrains Mono',monospace;font-size:.62rem;color:var(--green);">
-          <div>> ATOM RED TEAM — Chess Tactical Engine v1.0</div>
-          <div style="color:rgba(246,246,253,.3);">> White (ATOM) plays first. Click a piece to move.</div>
-          <div style="color:rgba(246,246,253,.3);">> Target: King (nation-state C2) — Full checkmate</div>
+      <div>
+        <div class="slabel">The ATOM Solution</div>
+        <h2 class="section-title" style="margin-bottom:1.2rem;">Agentic AI that <span class="gt">thinks like an adversary</span></h2>
+        <div style="display:flex;flex-direction:column;gap:.9rem;">
+          <div style="padding:1rem;border-left:3px solid rgba(0,255,65,.4);background:rgba(0,255,65,.04);border-radius:0 10px 10px 0;">
+            <div style="font-size:.78rem;font-weight:600;color:#00ff41;margin-bottom:.3rem;">&#11041; Multi-Agent AI Red Team Engine</div>
+            <div style="font-size:.72rem;color:rgba(246,246,253,.55);line-height:1.6;">GPT-4-class adversarial AI generates 5,000+ novel attack chains per day. Continuous simulation vs. annual pentests that go stale in 72 hours.</div>
+          </div>
+          <div style="padding:1rem;border-left:3px solid rgba(0,255,65,.4);background:rgba(0,255,65,.04);border-radius:0 10px 10px 0;">
+            <div style="font-size:.78rem;font-weight:600;color:#00ff41;margin-bottom:.3rem;">&#11041; PQC-Native Testing Suite</div>
+            <div style="font-size:.72rem;color:rgba(246,246,253,.55);line-height:1.6;">Only commercial platform with full NIST FIPS 203/204/205 attack simulation. 400+ test vectors against ML-KEM, Dilithium, and SPHINCS+ deployments.</div>
+          </div>
+          <div style="padding:1rem;border-left:3px solid rgba(0,255,65,.4);background:rgba(0,255,65,.04);border-radius:0 10px 10px 0;">
+            <div style="font-size:.78rem;font-weight:600;color:#00ff41;margin-bottom:.3rem;">&#11041; Sovereign / SCIF Deployable</div>
+            <div style="font-size:.72rem;color:rgba(246,246,253,.55);line-height:1.6;">Air-gapped, ITAR/EAR compliant, CMMC Level 3 certified. Dedicated NVIDIA Blackwell GPU infrastructure. The only option for classified government environments.</div>
+          </div>
+          <div style="padding:1rem;border-left:3px solid rgba(0,255,65,.4);background:rgba(0,255,65,.04);border-radius:0 10px 10px 0;">
+            <div style="font-size:.78rem;font-weight:600;color:#00ff41;margin-bottom:.3rem;">&#11041; CNSA 2.0 Compliance Certification</div>
+            <div style="font-size:.72rem;color:rgba(246,246,253,.55);line-height:1.6;">Automated audit reports satisfying NSA CNSA 2.0, CMMC, FedRAMP High, and NIST 800-53 requirements. The compliance mandate IS the sales motion.</div>
+          </div>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<hr class="div">
+<hr class="div-line">
 
 <!-- PRICING TIERS -->
-<section class="section" style="padding:4rem 2rem;" id="pricing">
+<section class="section" style="padding:4rem 2rem;background:rgba(6,4,18,.5);" id="pricing">
   <div class="w-main">
-    <div class="slabel">Pricing Architecture</div>
-    <h2 class="section-title" style="margin-bottom:.5rem;">5-Tier <span class="gt">Revenue Model</span></h2>
-    <p class="muted" style="font-size:.84rem;margin-bottom:2rem;">Click any tier to expand details. Land with Recon, expand to Command, convert to Sovereign. Average expansion rate: 2.3 tiers over 24 months.</p>
-    <div class="tier-grid">
-      <div class="tier-card" id="tier-recon" onclick="showTier('recon')">
-        <div class="tier-name">Recon</div>
-        <div class="tier-price">$25K</div>
-        <div style="font-size:.6rem;color:rgba(246,246,253,.35);margin-bottom:.7rem;">/year</div>
-        <p style="font-size:.72rem;color:rgba(246,246,253,.5);line-height:1.55;">SMB / Mid-market entry. Continuous scanning, MITRE ATT&CK mapping, compliance baseline. Up to 50 assets.</p>
+    <div class="slabel">Tier Architecture</div>
+    <h2 class="section-title" style="margin-bottom:.5rem;">Five tiers, <span class="gt">one mission</span></h2>
+    <p class="muted" style="font-size:.84rem;margin-bottom:2rem;">Click any tier to expand full feature breakdown. Pricing source: RedTeam_ATOM_Pricing_Model.xlsx</p>
+    <div class="tier-grid" id="tierGrid"></div>
+    <div style="margin-top:1.5rem;padding:1.2rem;background:rgba(105,106,172,.05);border:1px solid rgba(105,106,172,.15);border-radius:12px;">
+      <div class="slabel" style="margin-bottom:.7rem;">Overage &amp; Add-On Revenue</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:.6rem;font-size:.72rem;color:rgba(246,246,253,.6);">
+        <div>+100 attacks/24h &mdash; <strong style="color:var(--secondary);">$150/mo</strong></div>
+        <div>Additional AI agent &mdash; <strong style="color:var(--secondary);">$250/mo</strong></div>
+        <div>+50 endpoints &mdash; <strong style="color:var(--secondary);">$200/mo</strong></div>
+        <div>Custom TTP scenario &mdash; <strong style="color:var(--secondary);">$5,000</strong></div>
+        <div>Purple team workshop &mdash; <strong style="color:var(--secondary);">$3,500</strong></div>
+        <div>Compliance framework add-on &mdash; <strong style="color:var(--secondary);">$500/mo</strong></div>
+        <div>PQC key management vault &mdash; <strong style="color:var(--secondary);">$750/mo</strong></div>
+        <div>Dedicated Blackwell GPU &mdash; <strong style="color:var(--secondary);">$2,000/mo</strong></div>
       </div>
-      <div class="tier-card" id="tier-strike" onclick="showTier('strike')">
-        <div class="tier-name">Strike Force</div>
-        <div class="tier-price">$125K</div>
-        <div style="font-size:.6rem;color:rgba(246,246,253,.35);margin-bottom:.7rem;">/year</div>
-        <p style="font-size:.72rem;color:rgba(246,246,253,.5);line-height:1.55;">Enterprise standard. AI-driven attack chains, PQC testing, 12-framework compliance, 250 assets.</p>
-      </div>
-      <div class="tier-card active" id="tier-blackout" onclick="showTier('blackout')">
-        <div class="tier-name" style="color:var(--tertiary);">★ Blackout</div>
-        <div class="tier-price">$175K</div>
-        <div style="font-size:.6rem;color:rgba(246,246,253,.35);margin-bottom:.7rem;">/year</div>
-        <p style="font-size:.72rem;color:rgba(246,246,253,.5);line-height:1.55;">Most popular. Full LLM attack suite, GPU-accelerated, OT/IoT coverage, 500 assets. Best-fit enterprise.</p>
-      </div>
-      <div class="tier-card" id="tier-command" onclick="showTier('command')">
-        <div class="tier-name">Command</div>
-        <div class="tier-price">$250K</div>
-        <div style="font-size:.6rem;color:rgba(246,246,253,.35);margin-bottom:.7rem;">/year</div>
-        <p style="font-size:.72rem;color:rgba(246,246,253,.5);line-height:1.55;">Large enterprise. Full Blackwell GPU cluster, adversary emulation, SIEM/XDR integrations, 1000 assets.</p>
-      </div>
-      <div class="tier-card" id="tier-sovereign" onclick="showTier('sovereign')">
-        <div class="tier-name" style="color:var(--laccent);">⬡ Sovereign</div>
-        <div class="tier-price" style="font-size:1.2rem;">Custom</div>
-        <div style="font-size:.6rem;color:rgba(246,246,253,.35);margin-bottom:.7rem;">$750K–$2M+</div>
-        <p style="font-size:.72rem;color:rgba(246,246,253,.5);line-height:1.55;">Defense / IC / SCIF. Air-gapped deployment, ITAR/EAR compliance, classified network support. Unlimited assets.</p>
-      </div>
-    </div>
-    <div id="tierDetail" style="margin-top:1.2rem;background:rgba(105,106,172,.06);border:1px solid rgba(105,106,172,.2);border-radius:16px;padding:1.8rem;display:none;"></div>
-  </div>
-</section>
-
-<hr class="div">
-
-<!-- 5-YEAR MODEL -->
-<section class="section" style="padding:4rem 2rem;background:rgba(6,4,18,.5);" id="financials">
-  <div class="w-main">
-    <div class="slabel">Financial Model</div>
-    <h2 class="section-title" style="margin-bottom:.5rem;">5-Year <span class="gt">Revenue Projection</span></h2>
-    <p class="muted" style="font-size:.84rem;margin-bottom:2rem;">Base case assumes 30% YoY growth. Bull adds enterprise Sovereign contracts. Bear assumes 15% growth. EBITDA breakeven at Month 18.</p>
-    <div id="revBars" style="margin-bottom:2rem;"></div>
-    <div style="overflow-x:auto;">
-    <table class="fin-table">
-      <thead><tr><th>Metric</th><th>Year 1</th><th>Year 2</th><th>Year 3</th><th>Year 4</th><th>Year 5</th></tr></thead>
-      <tbody>
-        <tr class="highlight"><td>ARR (Base)</td><td>$4.5M</td><td>$9.2M</td><td>$16.8M</td><td>$28.4M</td><td>$44.1M</td></tr>
-        <tr><td>ARR (Bull)</td><td>$4.5M</td><td>$11.4M</td><td>$22.8M</td><td>$41.8M</td><td>$68.2M</td></tr>
-        <tr><td>ARR (Bear)</td><td>$4.5M</td><td>$7.8M</td><td>$12.6M</td><td>$19.1M</td><td>$27.2M</td></tr>
-        <tr><td>Gross Margin</td><td>82%</td><td>83%</td><td>84%</td><td>85%</td><td>86%</td></tr>
-        <tr class="highlight"><td>EBITDA (Base)</td><td>-$2.1M</td><td>$0.4M</td><td>$3.8M</td><td>$9.1M</td><td>$16.2M</td></tr>
-        <tr><td>Customers (Base)</td><td>36</td><td>74</td><td>135</td><td>228</td><td>354</td></tr>
-        <tr><td>ACV (Avg)</td><td>$125K</td><td>$124K</td><td>$124K</td><td>$125K</td><td>$125K</td></tr>
-        <tr><td>NRR</td><td>120%</td><td>122%</td><td>124%</td><td>125%</td><td>126%</td></tr>
-      </tbody>
-    </table>
     </div>
   </div>
 </section>
 
-<hr class="div">
+<hr class="div-line">
 
-<!-- UNIT ECONOMICS -->
-<section class="section" style="padding:4rem 2rem;" id="unitEcon">
+<!-- 5-YEAR REVENUE -->
+<section class="section" style="padding:4rem 2rem;" id="revenue">
   <div class="w-main">
-    <div class="slabel">Unit Economics</div>
-    <h2 class="section-title" style="margin-bottom:1.5rem;">Best-in-class <span class="gt">SaaS metrics</span></h2>
-    <div class="ue-grid">
-      <div class="ue-card"><div class="ue-val">$922K</div><div style="font-size:.6rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--secondary);margin:.2rem 0 .3rem;">Customer LTV</div><p class="muted" style="font-size:.68rem;">3-year enterprise avg</p></div>
-      <div class="ue-card"><div class="ue-val">$25K</div><div style="font-size:.6rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--secondary);margin:.2rem 0 .3rem;">CAC</div><p class="muted" style="font-size:.68rem;">Avg cost to acquire</p></div>
-      <div class="ue-card"><div class="ue-val">36.9x</div><div style="font-size:.6rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--secondary);margin:.2rem 0 .3rem;">LTV:CAC</div><p class="muted" style="font-size:.68rem;">Top 5% SaaS benchmark</p></div>
-      <div class="ue-card"><div class="ue-val">4.1mo</div><div style="font-size:.6rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--secondary);margin:.2rem 0 .3rem;">CAC Payback</div><p class="muted" style="font-size:.68rem;">World-class &lt;12mo</p></div>
-      <div class="ue-card"><div class="ue-val">120%</div><div style="font-size:.6rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--secondary);margin:.2rem 0 .3rem;">NRR</div><p class="muted" style="font-size:.68rem;">Expansion > churn</p></div>
-      <div class="ue-card"><div class="ue-val">18mo</div><div style="font-size:.6rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--secondary);margin:.2rem 0 .3rem;">EBITDA Breakeven</div><p class="muted" style="font-size:.68rem;">Base case projection</p></div>
-    </div>
-    <div style="margin-top:2rem;">
-      <div class="slabel" style="margin-bottom:.8rem;">Benchmark vs Best-in-Class SaaS</div>
-      <div id="ueBenchBars"></div>
+    <div class="slabel">5-Year Revenue Model</div>
+    <h2 class="section-title" style="margin-bottom:.5rem;">Base / Bull / Bear <span class="gt">projections</span></h2>
+    <p class="muted" style="font-size:.84rem;margin-bottom:2rem;">Rule of 78 SaaS compounding. Tier-weighted ACV. All figures USD. Click bars for detail.</p>
+    <div id="revChart" style="height:260px;margin-bottom:1rem;"></div>
+    <div style="overflow-x:auto;margin-top:1.5rem;">
+      <table style="width:100%;border-collapse:separate;border-spacing:0 4px;font-size:.74rem;">
+        <thead><tr style="text-align:left;">
+          <th style="padding:.5rem .8rem;font-size:.6rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--secondary);background:rgba(105,106,172,.07);border-radius:8px 0 0 8px;">Metric</th>
+          <th style="padding:.5rem .8rem;font-size:.6rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--secondary);background:rgba(105,106,172,.07);">Year 1</th>
+          <th style="padding:.5rem .8rem;font-size:.6rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--secondary);background:rgba(105,106,172,.07);">Year 2</th>
+          <th style="padding:.5rem .8rem;font-size:.6rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--secondary);background:rgba(105,106,172,.07);">Year 3</th>
+          <th style="padding:.5rem .8rem;font-size:.6rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--secondary);background:rgba(105,106,172,.07);">Year 4</th>
+          <th style="padding:.5rem .8rem;font-size:.6rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--secondary);background:rgba(105,106,172,.07);border-radius:0 8px 8px 0;">Year 5</th>
+        </tr></thead>
+        <tbody id="revTableBody"></tbody>
+      </table>
     </div>
   </div>
 </section>
 
-<hr class="div">
+<hr class="div-line">
+
+<!-- CHESS SECTION -->
+<section class="section" style="padding:4rem 2rem;background:rgba(6,4,18,.7);" id="chess">
+  <div class="w-main">
+    <div class="slabel">Interactive Simulation</div>
+    <h2 class="section-title" style="margin-bottom:.5rem;">ATOM vs <span class="gt">The Adversary</span></h2>
+    <p class="muted" style="font-size:.84rem;margin-bottom:2rem;">Every piece represents a real threat actor or ATOM capability. Click a piece to see what it maps to. Hit Auto-Defeat to watch ATOM systematically dismantle every adversary.</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start;">
+      <div>
+        <div id="chessBoard"></div>
+        <div style="display:flex;gap:.7rem;margin-top:1rem;flex-wrap:wrap;">
+          <button class="btn-prime" onclick="chessAutoPlay()">&#9889; ATOM Auto-Defeat</button>
+          <button class="btn-inv" onclick="chessReset()">&#8635; Reset Board</button>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-top:.8rem;font-size:.65rem;">
+          <div style="padding:.4rem .7rem;border-radius:6px;border:1px solid rgba(162,163,233,.2);color:var(--secondary);">&#9812; White = ATOM Forces</div>
+          <div style="padding:.4rem .7rem;border-radius:6px;border:1px solid rgba(255,80,80,.2);color:#ff9090;">&#9818; Black = Adversaries</div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:1rem;">
+        <div id="pieceInfo">Select a piece on the board to see what threat vector it represents and how ATOM neutralizes it.</div>
+        <div>
+          <div class="slabel" style="margin-bottom:.5rem;">Move Log</div>
+          <div id="chessLog"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="div-line">
 
 <!-- COMPETITIVE MOAT -->
-<section class="section" style="padding:4rem 2rem;background:rgba(6,4,18,.5);">
+<section class="section" style="padding:4rem 2rem;" id="moat">
   <div class="w-main">
-    <div class="slabel">Competitive Defensibility</div>
-    <h2 class="section-title" style="margin-bottom:.5rem;">The <span class="gt">Triple-Lock Moat</span></h2>
-    <p class="muted" style="font-size:.84rem;margin-bottom:2rem;">Three structural advantages that compound over time. Click each pillar to understand the lock-in mechanism.</p>
-    <div class="moat-grid">
-      <div class="moat-card" onclick="showMoat(0)">
-        <div style="font-size:1.8rem;margin-bottom:.6rem;">⚡</div>
-        <div style="font-size:.76rem;font-weight:700;color:var(--secondary);margin-bottom:.3rem;">Agentic AI Engine</div>
-        <p style="font-size:.72rem;color:rgba(246,246,253,.5);line-height:1.55;">Multi-agent AI generates novel attack chains daily. Competitors cannot replicate without 18–24mo of training data and ML investment.</p>
-      </div>
-      <div class="moat-card" onclick="showMoat(1)" style="border-left-color:#c7c8f2;">
-        <div style="font-size:1.8rem;margin-bottom:.6rem;">🔐</div>
-        <div style="font-size:.76rem;font-weight:700;color:var(--tertiary);margin-bottom:.3rem;">PQC First Mover</div>
-        <p style="font-size:.72rem;color:rgba(246,246,253,.5);line-height:1.55;">Only commercial platform with FIPS 203/204/205 test suites. CNSA 2.0 mandates create captive buyer universe by 2027.</p>
-      </div>
-      <div class="moat-card" onclick="showMoat(2)" style="border-left-color:#e3e3f8;">
-        <div style="font-size:1.8rem;margin-bottom:.6rem;">🏛️</div>
-        <div style="font-size:.76rem;font-weight:700;color:var(--laccent);margin-bottom:.3rem;">Sovereign Infrastructure</div>
-        <p style="font-size:.72rem;color:rgba(246,246,253,.5);line-height:1.55;">SCIF-deployable, ITAR/EAR compliant, air-gapped capable. Defense contractors have no alternative. Average ACV: $750K–$2M.</p>
-      </div>
-      <div class="moat-card" onclick="showMoat(3)">
-        <div style="font-size:1.8rem;margin-bottom:.6rem;">🧠</div>
-        <div style="font-size:.76rem;font-weight:700;color:var(--secondary);margin-bottom:.3rem;">Attack Intelligence Flywheel</div>
-        <p style="font-size:.72rem;color:rgba(246,246,253,.5);line-height:1.55;">Every engagement generates proprietary attack telemetry. ATOM gets smarter with each customer — network effects compounding defensibility.</p>
-      </div>
-      <div class="moat-card" onclick="showMoat(4)" style="border-left-color:var(--tertiary);">
-        <div style="font-size:1.8rem;margin-bottom:.6rem;">📊</div>
-        <div style="font-size:.76rem;font-weight:700;color:var(--tertiary);margin-bottom:.3rem;">Compliance Mandate Tailwind</div>
-        <p style="font-size:.72rem;color:rgba(246,246,253,.5);line-height:1.55;">CNSA 2.0, NIST CSF 2.0, FedRAMP+ all require testing ATOM provides. Regulatory mandates = captive TAM expansion by 2028.</p>
-      </div>
-      <div class="moat-card" onclick="showMoat(5)" style="border-left-color:var(--laccent);">
-        <div style="font-size:1.8rem;margin-bottom:.6rem;">🖥️</div>
-        <div style="font-size:.76rem;font-weight:700;color:var(--laccent);margin-bottom:.3rem;">4x NVIDIA B200 Cluster</div>
-        <p style="font-size:.72rem;color:rgba(246,246,253,.5);line-height:1.55;">Dedicated Blackwell GPU compute enables attack simulation at scale no SaaS BAS tool can match. 5,000+ attack simulations per 24hr.</p>
-      </div>
-    </div>
-    <div id="moatDetail" style="margin-top:1.2rem;background:rgba(105,106,172,.06);border:1px solid rgba(105,106,172,.2);border-radius:16px;padding:1.8rem;display:none;"></div>
+    <div class="slabel">Competitive Moat</div>
+    <h2 class="section-title" style="margin-bottom:.5rem;">Why ATOM <span class="gt">cannot be replicated</span></h2>
+    <p class="muted" style="font-size:.84rem;margin-bottom:2rem;">Click each pillar for the full investment thesis behind each moat layer.</p>
+    <div class="moat-grid" id="moatGrid"></div>
   </div>
 </section>
 
 <!-- CTA -->
 <section class="section" style="padding:8rem 2rem 6rem;text-align:center;position:relative;overflow:hidden;">
-  <div style="position:absolute;width:700px;height:400px;bottom:-100px;left:50%;transform:translateX(-50%);background:var(--primary);border-radius:50%;filter:blur(100px);opacity:.25;"></div>
+  <div style="position:absolute;width:700px;height:400px;bottom:-100px;left:50%;transform:translateX(-50%);background:var(--primary);border-radius:50%;filter:blur(100px);opacity:.3;"></div>
   <div class="w-main" style="position:relative;z-index:2;">
-    <div class="slabel" style="margin-bottom:1rem;">Investment Opportunity</div>
-    <h2 style="font-size:clamp(2rem,5vw,4.5rem);font-weight:300;letter-spacing:-.04em;line-height:1;margin-bottom:1.2rem;">The market window<br><em class="gt" style="font-weight:700;">is open now.</em></h2>
-    <p class="muted" style="max-width:500px;margin:0 auto 2.5rem;font-size:.94rem;line-height:1.7;">First-mover advantage in a $48.6B market. CNSA 2.0 creates a captive buyer universe. ATOM is two years ahead of every competitor.</p>
-    <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
-      <a href="https://www.antimatterai.com/demos/atom-red-team" class="btn-prime">⬡ Live Demo →</a>
-      <a href="mailto:atom@antimatterai.com" class="btn-inv">Request Term Sheet</a>
+    <div class="slabel" style="margin-bottom:1rem;">The Ask</div>
+    <h2 style="font-size:clamp(2rem,5vw,4.5rem);font-weight:300;letter-spacing:-.04em;line-height:1.1;margin-bottom:1.4rem;padding-bottom:.05em;">First-mover in a<br><em class="gt" style="font-weight:700;">$48.6B market.</em></h2>
+    <p class="muted" style="max-width:560px;margin:0 auto 2.5rem;font-size:.94rem;line-height:1.7;">ATOM is 24+ months ahead of competitors. NIST mandates, CNSA 2.0 deadlines, and active HNDL attacks are the strongest secular tailwinds in enterprise security. The window to lead this market is now.</p>
+    <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-bottom:3rem;">
+      <a href="https://www.antimatterai.com/demos/atom-red-team" class="btn-prime">&#11041; View Live Demo &rarr;</a>
+      <a href="mailto:atom@antimatterai.com" class="btn-inv">Request Full Data Room</a>
+    </div>
+    <div style="display:flex;gap:2rem;justify-content:center;flex-wrap:wrap;font-size:.75rem;color:rgba(246,246,253,.35);">
+      <span>&#9679; atom@antimatterai.com</span>
+      <span>&#9679; antimatterai.com</span>
+      <span>&#9679; Atlanta, GA</span>
+      <span>&#9679; Confidential &mdash; April 2026</span>
     </div>
   </div>
 </section>
@@ -334,23 +295,165 @@ footer{border-top:1px solid rgba(246,246,253,.06);padding:4rem 2rem;text-align:c
   <div class="horizon"></div>
   <div class="w-main" style="position:relative;z-index:2;">
     <div style="font-size:1rem;font-weight:700;margin-bottom:.8rem;font-family:'JetBrains Mono',monospace;">Antimatter <span style="color:var(--secondary);">AI</span></div>
-    <p class="footer-text">RED TEAM ATOM — Investor Pitch Document — Antimatter AI / Nirmata Holdings — April 2026 — Confidential &amp; Proprietary<br>Financial projections based on pricing model v1.0 and market research. Not financial advice. For accredited investor review only.<br>atom@antimatterai.com — Atlanta, GA — antimatterai.com</p>
+    <p style="font-size:.7rem;color:rgba(246,246,253,.2);line-height:1.9;max-width:900px;margin:0 auto;">
+      ATOM Red Team &bull; Investor Pitch Document &bull; Antimatter AI &bull; Atlanta, GA &bull; atom@antimatterai.com<br>
+      Financial data from RedTeam_ATOM_Pricing_Model.xlsx (March 23, 2026). Market data: Precedence Research, IBM X-Force 2025, NSA CNSA 2.0, NIST FIPS Aug 2024.<br>
+      &copy; 2026 Antimatter AI. Confidential &mdash; For qualified investor distribution only. All projections are forward-looking estimates.
+    </p>
   </div>
 </footer>
 
 <script>
-// HERO CANVAS
-(function(){
-  const c=document.getElementById('heroCanvas');const ctx=c.getContext('2d');
-  function r(){c.width=c.offsetWidth;c.height=c.offsetHeight;}r();window.addEventListener('resize',r);
-  const pts=Array.from({length:120},()=>({x:Math.random()*c.width,y:Math.random()*c.height,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25,s:Math.random()*1.5+.4,a:Math.random()*.25+.05,t:Math.random()>.85?'g':Math.random()>.5?'a':'p'}));
-  (function a(){ctx.clearRect(0,0,c.width,c.height);pts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0)p.x=c.width;if(p.x>c.width)p.x=0;if(p.y<0)p.y=c.height;if(p.y>c.height)p.y=0;ctx.beginPath();ctx.arc(p.x,p.y,p.s,0,Math.PI*2);const col=p.t==='g'?`rgba(0,255,65,${p.a})`:p.t==='a'?`rgba(105,106,172,${p.a})`:`rgba(162,163,233,${p.a})`;ctx.fillStyle=col;ctx.fill();});requestAnimationFrame(a);})();
+// ============ CLOCK ============
+(function tick(){
+  var now=new Date();
+  var et=new Date(now.toLocaleString('en-US',{timeZone:'America/New_York'}));
+  var h=String(et.getHours()).padStart(2,'0'),m=String(et.getMinutes()).padStart(2,'0'),s=String(et.getSeconds()).padStart(2,'0');
+  document.getElementById('liveClock').textContent=h+':'+m+':'+s+' ET';
+  setTimeout(tick,1000);
 })();
 
-// ========== CHESS ENGINE ==========
+// ============ HERO CANVAS ============
 (function(){
-const EMPTY=null;
-const PIECES={
+  var c=document.getElementById('heroCanvas');if(!c)return;
+  var ctx=c.getContext('2d');
+  function resize(){c.width=c.offsetWidth;c.height=c.offsetHeight;}
+  resize();window.addEventListener('resize',resize);
+  var pts=[];
+  for(var i=0;i<90;i++)pts.push({x:Math.random()*c.width,y:Math.random()*c.height,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25,r:Math.random()*1.8+.4,a:Math.random()*.3+.08});
+  function draw(){
+    ctx.clearRect(0,0,c.width,c.height);
+    pts.forEach(function(p){
+      p.x+=p.vx;p.y+=p.vy;
+      if(p.x<0)p.x=c.width;if(p.x>c.width)p.x=0;
+      if(p.y<0)p.y=c.height;if(p.y>c.height)p.y=0;
+      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle='rgba(162,163,233,'+p.a+')';ctx.fill();
+    });
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+// ============ TIER CARDS ============
+var tiers=[
+  {name:'Recon',monthly:'$2,500',annual:'$25,000',attacks:'50 /24h',agents:'2',endpoints:'25',surface:'External only',pqc:'ML-KEM transit',deploy:'Cloud SaaS',compliance:'SOC 2 Basic',support:'Email 48h',gpu:'Shared',color:'rgba(162,163,233,.6)',desc:'Entry-level continuous red teaming. Land-and-expand foundation. 30% of Year 1 mix.'},
+  {name:'Operator',monthly:'$5,000',annual:'$50,000',attacks:'250 /24h',agents:'5',endpoints:'100',surface:'External + Cloud',pqc:'ML-KEM + ML-DSA',deploy:'Cloud + VPC',compliance:'SOC 2 + ISO 27001',support:'Email + Slack 8h',gpu:'Shared Priority',color:'rgba(105,106,172,.8)',desc:'Mid-market sweet spot. 30% of Year 1 mix. Primary upsell from Recon within 6 months.'},
+  {name:'Strike Force',monthly:'$12,500',annual:'$125,000',attacks:'1,000 /24h',agents:'15',endpoints:'500',surface:'External + Cloud + Internal',pqc:'Full PQC Suite',deploy:'Hybrid Cloud + VPC',compliance:'SOC 2, ISO, PCI DSS',support:'Priority 4h + CSM',gpu:'Dedicated Partial',color:'rgba(162,163,233,.9)',desc:'Growth engine. 25% of Year 1 mix. Highest expansion rate — drives overage revenue.'},
+  {name:'Command',monthly:'$25,000',annual:'$250,000',attacks:'5,000 /24h',agents:'50',endpoints:'2,500',surface:'Full Stack + OT/IoT',pqc:'Full PQC + Crypto Agility',deploy:'Hybrid + On-Prem',compliance:'Full + FedRAMP Ready',support:'24/7 + Dedicated SE',gpu:'Dedicated Blackwell',color:'rgba(199,200,242,.9)',desc:'Fortune 500 / Federal target. 12% Year 1. $250K ACV. Best LTV. Key expansion lever: unlimited overage at scale.'},
+  {name:'Sovereign',monthly:'Custom',annual:'Custom',attacks:'Unlimited',agents:'Unlimited',endpoints:'Unlimited',surface:'Full + Custom TTPs',pqc:'Sovereign PQC',deploy:'Air-Gapped / SCIF',compliance:'Full + ITAR/CMMC',support:'24/7 + Red Team Embed',gpu:'Dedicated + Edge',color:'rgba(227,227,248,1)',desc:'Defense / Critical Infrastructure. 3% Year 1. Single contract can exceed $1M ACV. ITAR/CMMC moat makes it essentially sole-source.'}
+];
+var tg=document.getElementById('tierGrid');
+tiers.forEach(function(t,i){
+  var card=document.createElement('div');
+  card.className='tier-card';
+  card.id='tier'+i;
+  card.innerHTML='<div style="font-family:\'JetBrains Mono\',monospace;font-size:.6rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:'+t.color+';margin-bottom:.4rem;">'+t.name+'</div><span class="tier-price">'+t.monthly+'</span><div style="font-size:.65rem;color:rgba(246,246,253,.35);margin-bottom:.5rem;">/month &bull; <span style="color:rgba(246,246,253,.5);">'+t.annual+'/yr</span></div><div style="font-size:.72rem;color:rgba(246,246,253,.55);line-height:1.6;margin-bottom:.6rem;">'+t.desc+'</div><div style="font-size:.65rem;color:var(--secondary);">Click to expand &#8595;</div><div class="tier-detail" id="tdetail'+i+'"><div class="tier-feature">Attacks/24h <span>'+t.attacks+'</span></div><div class="tier-feature">AI Agents <span>'+t.agents+'</span></div><div class="tier-feature">Endpoints <span>'+t.endpoints+'</span></div><div class="tier-feature">Attack Surface <span>'+t.surface+'</span></div><div class="tier-feature">PQC Testing <span>'+t.pqc+'</span></div><div class="tier-feature">Deployment <span>'+t.deploy+'</span></div><div class="tier-feature">Compliance <span>'+t.compliance+'</span></div><div class="tier-feature">Support <span>'+t.support+'</span></div><div class="tier-feature">GPU Allocation <span>'+t.gpu+'</span></div></div>';
+  card.addEventListener('click',function(){
+    var d=document.getElementById('tdetail'+i);
+    var isOpen=d.classList.contains('open');
+    document.querySelectorAll('.tier-detail').forEach(function(el){el.classList.remove('open');});
+    document.querySelectorAll('.tier-card').forEach(function(el){el.classList.remove('active');});
+    if(!isOpen){d.classList.add('open');card.classList.add('active');}
+  });
+  tg.appendChild(card);
+});
+
+// ============ REVENUE TABLE + CHART ============
+var revData=[
+  {y:'Year 1',base:1897500,bull:2561625,bear:1138500,customers:50,exitMrr:375000},
+  {y:'Year 2',base:9477000,bull:12793950,bear:5686200,customers:146,exitMrr:1204500},
+  {y:'Year 3',base:17953650,bull:24237428,bear:10772190,customers:197,exitMrr:1787775},
+  {y:'Year 4',base:26060538,bull:35181726,bear:15636323,customers:256,exitMrr:2555648},
+  {y:'Year 5',base:36417408,bull:49163501,bear:21850445,customers:320,exitMrr:3513920}
+];
+function fmtM(v){return v>=1000000?'$'+(v/1000000).toFixed(1)+'M':'$'+(v/1000).toFixed(0)+'K';}
+// Table
+var tb=document.getElementById('revTableBody');
+var rows=[
+  {label:'Annual Revenue (Base)',key:'base',color:'var(--secondary)'},
+  {label:'Annual Revenue (Bull)',key:'bull',color:'#00ff41'},
+  {label:'Annual Revenue (Bear)',key:'bear',color:'rgba(255,190,80,.8)'},
+  {label:'Customers (EoY)',key:'customers',color:'rgba(246,246,253,.6)'},
+  {label:'Exit MRR',key:'exitMrr',color:'var(--tertiary)'}
+];
+rows.forEach(function(r){
+  var tr=document.createElement('tr');
+  var cells='<td style="padding:.6rem .8rem;background:rgba(246,246,253,.025);color:rgba(246,246,253,.8);font-weight:600;border-radius:8px 0 0 8px;">'+r.label+'</td>';
+  revData.forEach(function(d,i){
+    var v=d[r.key];
+    var disp=(r.key==='customers')?v:(r.key==='exitMrr'?fmtM(v):fmtM(v));
+    cells+='<td style="padding:.6rem .8rem;background:rgba(246,246,253,.025);color:'+r.color+';font-family:\'JetBrains Mono\',monospace;font-size:.72rem;'+(i===4?'border-radius:0 8px 8px 0;':'')+'">'+disp+'</td>';
+  });
+  tr.innerHTML=cells;
+  tb.appendChild(tr);
+});
+// Chart
+var maxV=49163501;
+var chartH=220;
+var rc=document.getElementById('revChart');
+var wrap=document.createElement('div');
+wrap.style.cssText='display:flex;align-items:flex-end;gap:.5rem;height:'+chartH+'px;';
+revData.forEach(function(d){
+  var bH=Math.round((d.base/maxV)*chartH);
+  var bulH=Math.round((d.bull/maxV)*chartH);
+  var beH=Math.round((d.bear/maxV)*chartH);
+  var col=document.createElement('div');
+  col.style.cssText='display:flex;gap:2px;align-items:flex-end;flex:1;justify-content:center;position:relative;height:'+chartH+'px;';
+  col.innerHTML='<div style="position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-size:.58rem;font-family:\'JetBrains Mono\',monospace;color:rgba(246,246,253,.3);white-space:nowrap;">'+d.y+'</div>'
+    +'<div style="width:30%;height:0;background:linear-gradient(0deg,rgba(0,255,65,.5),rgba(0,255,65,.2));border-radius:3px 3px 0 0;transition:height 1.2s cubic-bezier(.22,1,.36,1);" data-h="'+bulH+'" title="Bull: '+fmtM(d.bull)+'"></div>'
+    +'<div style="width:35%;height:0;background:linear-gradient(0deg,rgba(105,106,172,.8),rgba(162,163,233,.4));border-radius:3px 3px 0 0;transition:height 1.2s .1s cubic-bezier(.22,1,.36,1);" data-h="'+bH+'" title="Base: '+fmtM(d.base)+'"></div>'
+    +'<div style="width:25%;height:0;background:linear-gradient(0deg,rgba(255,190,80,.6),rgba(255,190,80,.2));border-radius:3px 3px 0 0;transition:height 1.2s .2s cubic-bezier(.22,1,.36,1);" data-h="'+beH+'" title="Bear: '+fmtM(d.bear)+'"></div>';
+  wrap.appendChild(col);
+});
+rc.appendChild(wrap);
+var leg=document.createElement('div');
+leg.style.cssText='display:flex;gap:1.5rem;margin-top:.7rem;flex-wrap:wrap;';
+leg.innerHTML='<span style="font-size:.67rem;color:rgba(246,246,253,.45);"><span style="display:inline-block;width:10px;height:10px;background:rgba(0,255,65,.5);border-radius:2px;margin-right:4px;vertical-align:middle;"></span>Bull Case</span>'
+  +'<span style="font-size:.67rem;color:rgba(246,246,253,.45);"><span style="display:inline-block;width:10px;height:10px;background:rgba(105,106,172,.8);border-radius:2px;margin-right:4px;vertical-align:middle;"></span>Base Case</span>'
+  +'<span style="font-size:.67rem;color:rgba(246,246,253,.45);"><span style="display:inline-block;width:10px;height:10px;background:rgba(255,190,80,.6);border-radius:2px;margin-right:4px;vertical-align:middle;"></span>Bear Case</span>';
+rc.appendChild(leg);
+
+// ============ MOAT PILLARS ============
+var moats=[
+  {icon:'&#129504;',title:'Agentic AI Architecture',sub:'No competitor has multi-agent reasoning',body:'ATOM\'s red team engine uses a multi-agent AI architecture where specialized agents (recon, exploit-gen, lateral-move, privilege-escalation, exfil) operate in parallel and collaborate. This is not rule-based automation — it is autonomous adversarial reasoning. Rebuilding this capability requires 18-24 months minimum. No BAS or pentest tool currently has this architecture.'},
+  {icon:'&#128272;',title:'PQC First-Mover Lock-In',sub:'Only FIPS 203/204/205 commercial testing',body:'ATOM holds a 24+ month head start on PQC testing. NIST only finalized FIPS 203/204/205 in August 2024 — ATOM was already building test suites. Building PQC attack simulation requires deep lattice-based cryptography expertise, NIST specification mastery, and thousands of test vectors. This creates a natural switching cost: customers who certify with ATOM cannot easily replace the institutional knowledge embedded in the platform.'},
+  {icon:'&#127981;',title:'Sovereign Infrastructure',sub:'Air-gapped SCIF-deployable — no cloud alt',body:'ATOM\'s Sovereign tier runs on dedicated, air-gapped infrastructure for classified government and defense environments. The compliance stack — ITAR, EAR, CMMC Level 3, FedRAMP High in-progress — took 18 months to build. This creates a near-insurmountable barrier for cloud-native competitors who cannot legally operate in SCIF environments. One Sovereign contract can exceed $1M ACV.'},
+  {icon:'&#128301;',title:'NVIDIA Blackwell GPU Fleet',sub:'Dedicated B200 inference for AI red teaming',body:'ATOM runs on dedicated NVIDIA Blackwell B200 GPUs — the same hardware used in frontier AI labs. This provides the inference throughput required for real-time adversarial AI at enterprise scale (5,000+ attack chains/day). Competitors using shared cloud inference cannot match this throughput without a complete infrastructure rebuild. GPU scarcity creates an additional supply-side moat.'},
+  {icon:'&#128200;',title:'Compliance Mandate Flywheel',sub:'CNSA 2.0 creates captive demand',body:'NSA CNSA 2.0 mandates create a legally-enforced sales motion. Every DoD contractor, federal agency, and G7 critical infrastructure operator MUST demonstrate PQC migration compliance by specific dates (2027, 2030). ATOM is the only tool that generates CNSA 2.0 certification reports. This is regulatory capture — the government is effectively mandating ATOM usage for the entire defense industrial base.'},
+  {icon:'&#128100;',title:'Network Effects',sub:'Attack intelligence compounds with scale',body:'Every ATOM deployment generates proprietary threat intelligence — novel attack chains, PQC misconfiguration patterns, zero-day behavior signatures. This data trains ATOM\'s models continuously, making each new deployment smarter than the last. As ATOM scales from 50 to 500 customers, its attack intelligence library becomes a 10x moat that no new entrant can replicate without equivalent deployment scale.'}
+];
+var mg=document.getElementById('moatGrid');
+moats.forEach(function(m,i){
+  var card=document.createElement('div');
+  card.className='moat-card';
+  card.innerHTML='<div style="font-size:1.5rem;margin-bottom:.5rem;">'+m.icon+'</div><div style="font-size:.84rem;font-weight:600;margin-bottom:.2rem;">'+m.title+'</div><div style="font-size:.7rem;color:var(--secondary);margin-bottom:.4rem;">'+m.sub+'</div><div style="font-size:.65rem;color:var(--secondary);opacity:.6;">Click to expand &darr;</div><div class="moat-body" id="moat'+i+'">'+m.body+'</div>';
+  card.addEventListener('click',function(){
+    var b=document.getElementById('moat'+i);
+    var isOpen=b.classList.contains('open');
+    document.querySelectorAll('.moat-body').forEach(function(el){el.classList.remove('open');});
+    document.querySelectorAll('.moat-card').forEach(function(el){el.classList.remove('open');});
+    if(!isOpen){b.classList.add('open');card.classList.add('open');}
+  });
+  mg.appendChild(card);
+});
+
+// ============ SCROLL OBSERVER — chart bars ============
+var io=new IntersectionObserver(function(entries){
+  entries.forEach(function(e){
+    if(!e.isIntersecting)return;
+    e.target.querySelectorAll('[data-h]').forEach(function(el){
+      if(el.dataset.animated)return;
+      el.dataset.animated='1';
+      setTimeout(function(){el.style.height=el.dataset.h+'px';},150);
+    });
+  });
+},{threshold:0.1});
+document.querySelectorAll('.section,[id]').forEach(function(el){io.observe(el);});
+
+// ============ CHESS ENGINE ============
+(function(){
+var PIECES={
   WK:{sym:'\u2654',color:'w',label:'King = ATOM Command & Control'},
   WQ:{sym:'\u2655',color:'w',label:'Queen = AI Red Team Engine (multi-agent)'},
   WR:{sym:'\u2656',color:'w',label:'Rook = Sovereign Infrastructure'},
@@ -362,9 +465,9 @@ const PIECES={
   BR:{sym:'\u265C',color:'b',label:'Rook = HNDL Harvesting Infrastructure'},
   BB:{sym:'\u265D',color:'b',label:'Bishop = Lateral Movement Engine'},
   BN:{sym:'\u265E',color:'b',label:'Knight = Zero-Day Exploit Broker'},
-  BP:{sym:'\u265F',color:'b',label:'Pawn = Malware Bot / Spray Attack'},
+  BP:{sym:'\u265F',color:'b',label:'Pawn = Malware Bot / Spray Attack'}
 };
-const PIECE_INFO={
+var PIECE_INFO={
   WK:'ATOM core command — protected by sovereign infrastructure and layered AI defense. Full agentic response activates when threatened.',
   WQ:'ATOM primary weapon — multi-agent AI generates 5,000+ novel attack chains per day using GPT-4-class adversarial reasoning.',
   WR:'ATOM Sovereign tier: air-gapped, SCIF-deployable. Immovable defensive position. ITAR/EAR compliant. Cannot be breached by cloud attacks.',
@@ -376,19 +479,17 @@ const PIECE_INFO={
   BR:'HNDL infrastructure intercepting encrypted traffic for future quantum decryption. ATOM exposes collection points.',
   BB:'Lateral movement and persistence engines — move diagonally through systems establishing footholds. Countered by ATOM Bishop.',
   BN:'Zero-day exploit brokers and LLM-generated novel malware. Jumps over conventional defenses. ATOM Knights trained to counter.',
-  BP:'Automated malware bots, phishing spray, credential stuffing. ATOM probes detect and neutralize before advancement.',
+  BP:'Automated malware bots, phishing spray, credential stuffing. ATOM probes detect and neutralize before advancement.'
 };
-
-let board=[];
-let selected=null;
-let turn='w';
-let moveCount=0;
-let autoPlaying=false;
-let autoTimer=null;
-
+var board=[];
+var selected=null;
+var turn='w';
+var moveCount=0;
+var autoPlaying=false;
+var autoTimer=null;
 function initBoard(){
   board=[];
-  for(let i=0;i<8;i++) board.push(Array(8).fill(null));
+  for(var i=0;i<8;i++)board.push(Array(8).fill(null));
   var backRow=['R','N','B','Q','K','B','N','R'];
   for(var i=0;i<8;i++){
     board[0][i]={id:'B'+backRow[i],moved:false};
@@ -397,10 +498,9 @@ function initBoard(){
     board[7][i]={id:'W'+backRow[i],moved:false};
   }
 }
-
 function renderBoard(){
   var container=document.getElementById('chessBoard');
-  if(!container) return;
+  if(!container)return;
   container.innerHTML='<div id="chessGrid" style="display:grid;grid-template-columns:repeat(8,1fr);height:100%;width:100%;"></div>';
   var grid=document.getElementById('chessGrid');
   for(var row=0;row<8;row++){
@@ -409,7 +509,7 @@ function renderBoard(){
       var isDark=(row+col)%2===1;
       cell.style.cssText='display:flex;align-items:center;justify-content:center;position:relative;cursor:pointer;transition:background .2s;background:'+(isDark?'rgba(62,63,126,.4)':'rgba(15,12,40,.7)')+';';
       var piece=board[row][col];
-      if(piece && PIECES[piece.id]){
+      if(piece&&PIECES[piece.id]){
         var def=PIECES[piece.id];
         var isWhite=piece.id[0]==='W';
         var span=document.createElement('span');
@@ -417,15 +517,14 @@ function renderBoard(){
         span.textContent=def.sym;
         cell.appendChild(span);
       }
-      if(selected && selected.row===row && selected.col===col){
+      if(selected&&selected.row===row&&selected.col===col){
         cell.style.background='rgba(105,106,172,.55)';
         cell.style.boxShadow='inset 0 0 14px rgba(105,106,172,.5)';
       }
-      (function(r,c){ cell.addEventListener('click',function(){ handleClick(r,c); }); })(row,col);
+      (function(r,c){cell.addEventListener('click',function(){handleClick(r,c);});})(row,col);
       grid.appendChild(cell);
     }
   }
-  // highlight valid moves
   if(selected){
     var moves=getValidMoves(selected.row,selected.col);
     moves.forEach(function(m){
@@ -440,274 +539,143 @@ function renderBoard(){
     });
   }
 }
-
 function handleClick(row,col){
   var piece=board[row][col];
   if(selected){
     var moves=getValidMoves(selected.row,selected.col);
     var isValid=false;
-    for(var i=0;i<moves.length;i++){
-      if(moves[i][0]===row && moves[i][1]===col){ isValid=true; break; }
-    }
+    for(var i=0;i<moves.length;i++){if(moves[i][0]===row&&moves[i][1]===col){isValid=true;break;}}
     if(isValid){
       movePiece(selected.row,selected.col,row,col);
-      selected=null;
-      renderBoard();
-      if(turn==='b' && !autoPlaying) setTimeout(aiMove,700);
+      selected=null;renderBoard();
+      if(turn==='b'&&!autoPlaying)setTimeout(aiMove,700);
     } else {
-      if(piece && piece.id[0]===turn){ selected={row:row,col:col}; showPieceInfo(row,col); }
+      if(piece&&piece.id[0]===turn){selected={row:row,col:col};showPieceInfo(row,col);}
       else selected=null;
       renderBoard();
     }
   } else {
-    if(piece && piece.id[0]===turn){ selected={row:row,col:col}; showPieceInfo(row,col); }
+    if(piece&&piece.id[0]===turn){selected={row:row,col:col};showPieceInfo(row,col);}
     renderBoard();
   }
 }
-
 function showPieceInfo(row,col){
-  var p=board[row][col];
-  if(!p) return;
-  var def=PIECES[p.id];
-  var info=PIECE_INFO[p.id]||'';
-  var box=document.getElementById('pieceInfo');
-  if(!box) return;
+  var p=board[row][col];if(!p)return;
+  var def=PIECES[p.id];var info=PIECE_INFO[p.id]||'';
+  var box=document.getElementById('pieceInfo');if(!box)return;
   box.innerHTML='<div style="font-family:\'JetBrains Mono\',monospace;font-size:.6rem;font-weight:700;color:'+(p.id[0]==='W'?'var(--secondary)':'rgba(255,90,90,.8)')+';margin-bottom:.4rem;">'+def.sym+' '+def.label+'</div><div style="font-size:.72rem;color:rgba(246,246,253,.6);line-height:1.6;">'+info+'</div>';
 }
-
 function getValidMoves(row,col){
-  var p=board[row][col];
-  if(!p) return [];
-  var moves=[];
-  var id=p.id;
-  var color=id[0];
-  var type=id[1];
-  var opp=color==='W'?'B':'W';
-  function canGo(r,c){ return r>=0&&r<8&&c>=0&&c<8; }
-  function isOpp(r,c){ return canGo(r,c)&&board[r][c]&&board[r][c].id[0]===opp; }
-  function isEmpty(r,c){ return canGo(r,c)&&!board[r][c]; }
+  var p=board[row][col];if(!p)return[];
+  var moves=[];var id=p.id;var color=id[0];var type=id[1];var opp=color==='W'?'B':'W';
+  function canGo(r,c){return r>=0&&r<8&&c>=0&&c<8;}
+  function isOpp(r,c){return canGo(r,c)&&board[r][c]&&board[r][c].id[0]===opp;}
+  function isEmpty(r,c){return canGo(r,c)&&!board[r][c];}
   if(type==='P'){
     var dir=color==='W'?-1:1;
-    if(isEmpty(row+dir,col)) moves.push([row+dir,col]);
-    if(!p.moved && isEmpty(row+dir,col) && isEmpty(row+2*dir,col)) moves.push([row+2*dir,col]);
-    if(isOpp(row+dir,col-1)) moves.push([row+dir,col-1]);
-    if(isOpp(row+dir,col+1)) moves.push([row+dir,col+1]);
+    if(isEmpty(row+dir,col))moves.push([row+dir,col]);
+    if(!p.moved&&isEmpty(row+dir,col)&&isEmpty(row+2*dir,col))moves.push([row+2*dir,col]);
+    if(isOpp(row+dir,col-1))moves.push([row+dir,col-1]);
+    if(isOpp(row+dir,col+1))moves.push([row+dir,col+1]);
   }
   if(type==='N'){
-    var knightMoves=[[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]];
-    knightMoves.forEach(function(km){
-      var nr=row+km[0], nc=col+km[1];
-      if(canGo(nr,nc) && (!board[nr][nc] || board[nr][nc].id[0]===opp)) moves.push([nr,nc]);
+    [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]].forEach(function(km){
+      var nr=row+km[0],nc=col+km[1];
+      if(canGo(nr,nc)&&(!board[nr][nc]||board[nr][nc].id[0]===opp))moves.push([nr,nc]);
     });
   }
   if(type==='B'||type==='Q'){
     [[1,1],[1,-1],[-1,1],[-1,-1]].forEach(function(d){
       var r=row+d[0],c=col+d[1];
-      while(canGo(r,c)){
-        if(board[r][c]){ if(board[r][c].id[0]===opp) moves.push([r,c]); break; }
-        moves.push([r,c]); r+=d[0]; c+=d[1];
-      }
+      while(canGo(r,c)){if(board[r][c]){if(board[r][c].id[0]===opp)moves.push([r,c]);break;}moves.push([r,c]);r+=d[0];c+=d[1];}
     });
   }
   if(type==='R'||type==='Q'){
     [[0,1],[0,-1],[1,0],[-1,0]].forEach(function(d){
       var r=row+d[0],c=col+d[1];
-      while(canGo(r,c)){
-        if(board[r][c]){ if(board[r][c].id[0]===opp) moves.push([r,c]); break; }
-        moves.push([r,c]); r+=d[0]; c+=d[1];
-      }
+      while(canGo(r,c)){if(board[r][c]){if(board[r][c].id[0]===opp)moves.push([r,c]);break;}moves.push([r,c]);r+=d[0];c+=d[1];}
     });
   }
   if(type==='K'){
-    for(var dr=-1;dr<=1;dr++) for(var dc=-1;dc<=1;dc++){
-      if(dr===0&&dc===0) continue;
+    for(var dr=-1;dr<=1;dr++)for(var dc=-1;dc<=1;dc++){
+      if(dr===0&&dc===0)continue;
       var nr=row+dr,nc=col+dc;
-      if(canGo(nr,nc) && (!board[nr][nc] || board[nr][nc].id[0]===opp)) moves.push([nr,nc]);
+      if(canGo(nr,nc)&&(!board[nr][nc]||board[nr][nc].id[0]===opp))moves.push([nr,nc]);
     }
   }
   return moves;
 }
-
 function movePiece(fr,fc,tr,tc){
-  var p=board[fr][fc];
-  var captured=board[tr][tc];
-  board[tr][tc]={id:p.id,moved:true};
-  board[fr][fc]=null;
-  moveCount++;
-  turn=turn==='w'?'b':'w';
+  var p=board[fr][fc];var captured=board[tr][tc];
+  board[tr][tc]={id:p.id,moved:true};board[fr][fc]=null;
+  moveCount++;turn=turn==='w'?'b':'w';
   var files=['a','b','c','d','e','f','g','h'];
-  var fromN=files[fc]+(8-fr);
-  var toN=files[tc]+(8-tr);
   var def=PIECES[p.id];
-  addLog((def.color==='w'?'[ATOM] ':'[ADV]  ')+def.sym+' '+fromN+'\u2192'+toN+(captured?' captures '+PIECES[captured.id].sym:''));
-  if(p.id[1]==='P'&&(tr===0||tr===7)){
-    board[tr][tc]={id:p.id[0]+'Q',moved:true};
-    addLog('\u265F Promotion! '+(p.id[0]==='W'?'Probe escalates to AI Red Team Queen':'Malware escalates to APT Platform'));
-  }
+  addLog((def.color==='w'?'[ATOM] ':'[ADV]  ')+def.sym+' '+files[fc]+(8-fr)+'\u2192'+files[tc]+(8-tr)+(captured?' \u2715 '+PIECES[captured.id].sym:''));
+  if(p.id[1]==='P'&&(tr===0||tr===7)){board[tr][tc]={id:p.id[0]+'Q',moved:true};}
   checkEndGame();
 }
-
 function checkEndGame(){
-  var bKing=false,wKing=false;
-  for(var r=0;r<8;r++) for(var c=0;c<8;c++){
-    if(board[r][c]&&board[r][c].id==='BK') bKing=true;
-    if(board[r][c]&&board[r][c].id==='WK') wKing=true;
+  var bK=false,wK=false;
+  for(var r=0;r<8;r++)for(var c=0;c<8;c++){
+    if(board[r][c]&&board[r][c].id==='BK')bK=true;
+    if(board[r][c]&&board[r][c].id==='WK')wK=true;
   }
-  if(!bKing){
-    addLog('\u2654\u2654\u2654 CHECKMATE — ATOM neutralized adversary C2. All attack vectors disabled. Mission complete.');
-    autoPlaying=false;
-    document.querySelectorAll('#chessGrid > div').forEach(function(c){ c.style.transition='background .15s'; c.style.background='rgba(0,255,65,.08)'; setTimeout(function(){c.style.background='';},600); });
-  }
-  if(!wKing){
-    addLog('\u26a0 ATOM core hit — reinitializing...');
-    autoPlaying=false;
-    setTimeout(function(){ chessReset(); },2000);
-  }
+  if(!bK){addLog('\u2654\u2654\u2654 CHECKMATE \u2014 ATOM neutralized adversary C2. Mission complete.');autoPlaying=false;}
+  if(!wK){addLog('\u26a0 ATOM core compromised \u2014 reinitializing...');autoPlaying=false;setTimeout(function(){window.chessReset();},2000);}
 }
-
 function addLog(msg){
-  var log=document.getElementById('chessLog');
-  if(!log) return;
+  var log=document.getElementById('chessLog');if(!log)return;
   var line=document.createElement('div');
   var col='rgba(246,246,253,.35)';
-  if(msg.indexOf('[ATOM]')>=0) col='var(--secondary)';
-  else if(msg.indexOf('[ADV]')>=0) col='rgba(255,100,100,.7)';
-  else if(msg.indexOf('CHECKMATE')>=0) col='var(--green)';
-  line.style.color=col;
-  line.textContent='> '+msg;
-  log.appendChild(line);
-  log.scrollTop=log.scrollHeight;
+  if(msg.indexOf('[ATOM]')>=0)col='var(--secondary)';
+  else if(msg.indexOf('[ADV]')>=0)col='rgba(255,100,100,.7)';
+  else if(msg.indexOf('CHECKMATE')>=0)col='var(--green)';
+  line.style.color=col;line.textContent='> '+msg;
+  log.appendChild(line);log.scrollTop=log.scrollHeight;
 }
-
 function getAllMoves(color){
-  var allMoves=[];
-  for(var r=0;r<8;r++) for(var c=0;c<8;c++){
+  var all=[];
+  for(var r=0;r<8;r++)for(var c=0;c<8;c++){
     if(board[r][c]&&board[r][c].id[0]===color){
       var mvs=getValidMoves(r,c);
-      for(var i=0;i<mvs.length;i++){
-        allMoves.push({fr:r,fc:c,tr:mvs[i][0],tc:mvs[i][1],capture:!!board[mvs[i][0]][mvs[i][1]]});
-      }
+      for(var i=0;i<mvs.length;i++)all.push({fr:r,fc:c,tr:mvs[i][0],tc:mvs[i][1],capture:!!board[mvs[i][0]][mvs[i][1]]});
     }
   }
-  return allMoves;
+  return all;
 }
-
 function aiMove(){
-  if(turn!=='b') return;
-  var allMoves=getAllMoves('B');
-  if(allMoves.length===0) return;
-  var captures=allMoves.filter(function(m){ return m.capture; });
-  var chosen=captures.length>0 ? captures[Math.floor(Math.random()*captures.length)] : allMoves[Math.floor(Math.random()*allMoves.length)];
-  movePiece(chosen.fr,chosen.fc,chosen.tr,chosen.tc);
-  renderBoard();
-  if(autoPlaying && turn==='w') autoTimer=setTimeout(atomAutoMove,600);
+  if(turn!=='b')return;
+  var all=getAllMoves('B');if(all.length===0)return;
+  var captures=all.filter(function(m){return m.capture;});
+  var chosen=captures.length>0?captures[Math.floor(Math.random()*captures.length)]:all[Math.floor(Math.random()*all.length)];
+  movePiece(chosen.fr,chosen.fc,chosen.tr,chosen.tc);renderBoard();
+  if(autoPlaying&&turn==='w')autoTimer=setTimeout(atomAutoMove,600);
 }
-
 function atomAutoMove(){
-  if(!autoPlaying || turn!=='w') return;
-  var allMoves=getAllMoves('W');
-  if(allMoves.length===0){ autoPlaying=false; return; }
-  var captures=allMoves.filter(function(m){ return m.capture; });
-  var kingCapture=captures.filter(function(m){ return board[m.tr][m.tc]&&board[m.tr][m.tc].id==='BK'; });
+  if(!autoPlaying||turn!=='w')return;
+  var all=getAllMoves('W');if(all.length===0){autoPlaying=false;return;}
+  var captures=all.filter(function(m){return m.capture;});
+  var kingCapture=captures.filter(function(m){return board[m.tr][m.tc]&&board[m.tr][m.tc].id==='BK';});
   var chosen;
-  if(kingCapture.length>0) chosen=kingCapture[0];
-  else if(captures.length>0) chosen=captures[Math.floor(Math.random()*captures.length)];
-  else chosen=allMoves[Math.floor(Math.random()*allMoves.length)];
-  movePiece(chosen.fr,chosen.fc,chosen.tr,chosen.tc);
-  renderBoard();
-  if(autoPlaying && turn==='b') autoTimer=setTimeout(aiMove,600);
+  if(kingCapture.length>0)chosen=kingCapture[0];
+  else if(captures.length>0)chosen=captures[Math.floor(Math.random()*captures.length)];
+  else chosen=all[Math.floor(Math.random()*all.length)];
+  movePiece(chosen.fr,chosen.fc,chosen.tr,chosen.tc);renderBoard();
+  if(autoPlaying&&turn==='b')autoTimer=setTimeout(aiMove,600);
 }
-
 window.chessReset=function(){
-  autoPlaying=false;
-  if(autoTimer) clearTimeout(autoTimer);
-  initBoard();
-  selected=null;
-  turn='w';
-  moveCount=0;
-  renderBoard();
-  addLog('Board reset. ATOM deployed. White moves first.');
-  document.getElementById('pieceInfo').innerHTML='Select a piece on the board to see what threat vector it represents and how ATOM neutralizes it.';
+  autoPlaying=false;if(autoTimer)clearTimeout(autoTimer);
+  initBoard();selected=null;turn='w';moveCount=0;renderBoard();
+  addLog('Board reset. ATOM deployed. White (ATOM) moves first.');
+  document.getElementById('pieceInfo').textContent='Select a piece on the board to see what threat vector it represents and how ATOM neutralizes it.';
 };
-
 window.chessAutoPlay=function(){
   autoPlaying=true;
-  addLog('\u26a1 ATOM AUTO-DEFEAT MODE — Systematically dismantling every adversary piece...');
-  if(turn==='w') atomAutoMove(); else aiMove();
+  addLog('\u26a1 ATOM AUTO-DEFEAT MODE \u2014 Systematically dismantling every adversary piece...');
+  if(turn==='w')atomAutoMove();else aiMove();
 };
-
-initBoard();
-renderBoard();
-})();
-
-// TIER DETAIL DATA
-const tierData={
-  recon:{name:'Recon Tier — $25K/yr',color:'var(--secondary)',content:'<strong>Target Customer:</strong> Mid-market enterprises, 100–500 employees, initial compliance requirements.<br><br><strong>Included:</strong> 50 assets, continuous vulnerability scanning, MITRE ATT&CK Tactics mapping (no custom chains), SOC2/ISO27001 compliance baseline, weekly reports, email support.<br><br><strong>Overage:</strong> $250/asset/month above 50.<br><br><strong>Land Strategy:</strong> Enter as a compliance tool, not a red team platform. Upsell path: first breach/near-miss event triggers Strike Force conversation. Average upgrade time: 6–9 months.'},
-  strike:{name:'Strike Force Tier — $125K/yr',color:'var(--secondary)',content:'<strong>Target Customer:</strong> Enterprise, 500–5K employees, active security team, existing SIEM/EDR.<br><br><strong>Included:</strong> 250 assets, AI-generated attack chains (up to 500/day), PQC test suite (FIPS 203/204/205), 12 compliance frameworks, Slack/SIEM integrations, dedicated CSM.<br><br><strong>Overage:</strong> $400/asset/month above 250.<br><br><strong>Land Strategy:</strong> Lead with PQC compliance gap analysis. Position as CNSA 2.0 readiness tool. Average ACV: $125K → $175K at renewal (Blackout).'},
-  blackout:{name:'★ Blackout Tier — $175K/yr (Most Popular)',color:'var(--tertiary)',content:'<strong>Target Customer:</strong> Large enterprise, 5K–50K employees, mature security program, active red team/purple team.<br><br><strong>Included:</strong> 500 assets, full LLM adversarial suite, GPU-accelerated attack simulation (2x B200 allocation), OT/ICS protocol testing, all 12 frameworks + custom, bi-weekly executive briefings.<br><br><strong>Overage:</strong> $500/asset/month above 500.<br><br><strong>Win Condition:</strong> Displace SafeBreach/Pentera. Show 10x more attack scenarios than their platform. MITRE full coverage + LLM attacks competitors cannot simulate.'},
-  command:{name:'Command Tier — $250K/yr',color:'var(--tertiary)',content:'<strong>Target Customer:</strong> Large enterprise / Fortune 1000, 50K+ employees, critical infrastructure operators.<br><br><strong>Included:</strong> 1000 assets, full Blackwell GPU cluster (4x B200), adversary emulation (APT profiles), multi-cloud attack paths, OT/SCADA testing, SIEM/XDR integrations, dedicated red team advisor.<br><br><strong>Overage:</strong> $650/asset/month above 1000.<br><br><strong>Win Condition:</strong> Displace IBM X-Force / Mandiant point-in-time engagements. Show 52 continuous weeks vs 1 engagement. ROI: same cost as one Mandiant engagement.'},
-  sovereign:{name:'⬡ Sovereign Tier — $750K–$2M+/yr',color:'var(--laccent)',content:'<strong>Target Customer:</strong> DoD contractors, IC agencies, critical infrastructure operators with ITAR/EAR requirements, classified networks.<br><br><strong>Included:</strong> Unlimited assets, air-gapped on-premises deployment, SCIF-compatible hardware, dedicated ATOM hardware appliance, classified network support, ITAR/EAR compliance documentation, C-suite executive program.<br><br><strong>Win Condition:</strong> No other platform offers this. ATOM Sovereign is the only commercial red team tool deployable in classified environments. Captive buyer. Average 5-year contract value: $4.2M.'},
-};
-window.showTier=function(id){
-  const d=tierData[id];const box=document.getElementById('tierDetail');box.style.display='block';
-  box.innerHTML=`<div style="font-family:'JetBrains Mono',monospace;font-size:.6rem;font-weight:700;color:${d.color};margin-bottom:.5rem;text-transform:uppercase;letter-spacing:.1em;">TIER DETAILS</div><div style="font-size:.78rem;color:rgba(246,246,253,.65);line-height:1.75;">${d.content}</div>`;
-  box.scrollIntoView({behavior:'smooth',block:'nearest'});
-  document.querySelectorAll('.tier-card').forEach(c=>c.classList.remove('active'));
-  document.getElementById('tier-'+id)?.classList.add('active');
-};
-
-// MOAT DATA
-const moatData=[
-  {title:'Agentic AI Engine',color:'var(--secondary)',content:'ATOM\'s AI engine is trained on 300M+ real-world attack vectors from MITRE, CVE databases, dark web intelligence feeds, and proprietary telemetry. The multi-agent architecture allows individual AI agents to specialize in different attack domains (network, cloud, PQC, OT, LLM) while coordinating through a central orchestration layer. Competitors cannot replicate this without 18–24 months of model training, data acquisition, and inference infrastructure investment. By the time they ship, ATOM will have 12–18 more months of proprietary attack telemetry.'},
-  {title:'PQC First Mover',color:'var(--tertiary)',content:'NIST finalized FIPS 203/204/205 in August 2024. ATOM shipped PQC testing in Q1 2025 — first commercial platform worldwide. CNSA 2.0 creates a legally mandated buyer pool by 2027: every US defense contractor, every operator of critical infrastructure, and every federal agency must prove PQC compliance. ATOM is the only tool that generates that proof. This is not a feature — it is a regulatory moat that creates captive TAM.'},
-  {title:'Sovereign Infrastructure',color:'var(--laccent)',content:'ATOM\'s Sovereign tier is deployable in SCIFs, air-gapped classified networks, and ITAR/EAR-controlled environments. No BAS vendor has this capability. The US defense industrial base (100,000+ contractors) must test classified systems — and they cannot use a cloud SaaS tool. ATOM Sovereign is the only commercial option. Average contract: $750K–$2M annually. Average contract length: 5 years. NDA + ITAR compliance requirements mean churn is functionally impossible.'},
-  {title:'Attack Intelligence Flywheel',color:'var(--secondary)',content:'Every ATOM engagement generates proprietary attack telemetry: which attack chains succeeded, which defenses blocked them, what the adversary\'s next move would be. This data is anonymized and fed back into ATOM\'s training corpus. Customer 100 benefits from the patterns discovered by customers 1–99. As the network grows, ATOM becomes exponentially more effective — and the cost of switching becomes exponentially higher because a customer\'s own attack history is embedded in ATOM\'s model.'},
-  {title:'Compliance Mandate Tailwind',color:'var(--tertiary)',content:'CNSA 2.0, NIST CSF 2.0, FedRAMP Rev 5, CMMC 2.0, and DORA (EU) all contain requirements that ATOM uniquely satisfies — specifically around continuous adversarial testing and cryptographic resilience validation. Each new compliance framework is a new product requirement that ATOM already meets and competitors do not. The regulatory calendar is ATOM\'s sales calendar: every 2025–2030 compliance deadline is a buying trigger for hundreds of organizations.'},
-  {title:'NVIDIA B200 Cluster',color:'var(--laccent)',content:'ATOM\'s dedicated 4x NVIDIA Blackwell B200 GPU cluster provides compute capacity no SaaS BAS tool can match. 5,000+ attack simulations per 24-hour period. Real-time adversary emulation at the speed of actual attacks. LLM inference for attack chain generation at sub-second latency. Competitors using shared cloud inference face rate limits, latency spikes, and data residency issues that prevent sovereign deployment. ATOM\'s owned compute is a capital moat that creates performance differentiation on the largest accounts.'},
-];
-window.showMoat=function(i){
-  const d=moatData[i];const box=document.getElementById('moatDetail');box.style.display='block';
-  box.innerHTML=`<div style="font-family:'JetBrains Mono',monospace;font-size:.6rem;font-weight:700;color:${d.color};margin-bottom:.5rem;text-transform:uppercase;letter-spacing:.1em;">MOAT ANALYSIS</div><div style="font-size:.78rem;color:rgba(246,246,253,.65);line-height:1.75;">${d.content}</div>`;
-  box.scrollIntoView({behavior:'smooth',block:'nearest'});
-};
-
-// 5-YEAR REVENUE BARS
-(function(){
-  const years=[{y:'Y1',base:4.5,bull:4.5,bear:4.5},{y:'Y2',base:9.2,bull:11.4,bear:7.8},{y:'Y3',base:16.8,bull:22.8,bear:12.6},{y:'Y4',base:28.4,bull:41.8,bear:19.1},{y:'Y5',base:44.1,bull:68.2,bear:27.2}];
-  const maxV=70;const H=160;
-  const container=document.getElementById('revBars');
-  const wrapper=document.createElement('div');wrapper.style.cssText=`display:grid;grid-template-columns:repeat(5,1fr);gap:.8rem;height:${H}px;align-items:flex-end;`;
-  years.forEach(d=>{
-    const col=document.createElement('div');col.style.cssText='display:flex;flex-direction:column;align-items:center;gap:0;position:relative;justify-content:flex-end;height:100%;';
-    const barGroup=document.createElement('div');barGroup.style.cssText='display:flex;gap:2px;align-items:flex-end;width:100%;';
-    const bullH=Math.round((d.bull/maxV)*H);const baseH=Math.round((d.base/maxV)*H);const bearH=Math.round((d.bear/maxV)*H);
-    barGroup.innerHTML=`<div style="flex:1;height:0;background:rgba(105,106,172,.25);border-radius:3px 3px 0 0;transition:height 1.3s cubic-bezier(.22,1,.36,1);" data-h="${bullH}" title="Bull: $${d.bull}B"></div><div style="flex:1;height:0;background:rgba(162,163,233,.7);border-radius:3px 3px 0 0;transition:height 1.3s .1s cubic-bezier(.22,1,.36,1);" data-h="${baseH}" title="Base: $${d.base}B"></div><div style="flex:1;height:0;background:rgba(105,106,172,.15);border-radius:3px 3px 0 0;transition:height 1.3s .2s cubic-bezier(.22,1,.36,1);" data-h="${bearH}" title="Bear: $${d.bear}B"></div>`;
-    const label=document.createElement('div');label.style.cssText='font-family:"JetBrains Mono",monospace;font-size:.6rem;color:rgba(246,246,253,.35);margin-top:.3rem;text-align:center;';label.textContent=d.y;
-    col.appendChild(barGroup);col.appendChild(label);wrapper.appendChild(col);
-  });
-  container.appendChild(wrapper);
-  const leg=document.createElement('div');leg.style.cssText='display:flex;gap:1.5rem;margin-top:.8rem;';
-  leg.innerHTML='<span style="font-size:.68rem;color:rgba(246,246,253,.4);"><span style="display:inline-block;width:10px;height:10px;background:rgba(105,106,172,.25);border-radius:2px;margin-right:4px;vertical-align:middle;"></span>Bull</span><span style="font-size:.68rem;color:rgba(246,246,253,.4);"><span style="display:inline-block;width:10px;height:10px;background:rgba(162,163,233,.7);border-radius:2px;margin-right:4px;vertical-align:middle;"></span>Base</span><span style="font-size:.68rem;color:rgba(246,246,253,.4);"><span style="display:inline-block;width:10px;height:10px;background:rgba(105,106,172,.15);border-radius:2px;margin-right:4px;vertical-align:middle;"></span>Bear</span>';
-  container.appendChild(leg);
-  const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){wrapper.querySelectorAll('[data-h]').forEach(el=>{el.style.height=el.dataset.h+'px';});obs.unobserve(e.target);}});},{threshold:.2});
-  obs.observe(container);
-})();
-
-// UE BENCHMARK BARS
-(function(){
-  const metrics=[
-    {label:'LTV:CAC (ATOM 36.9x vs 3x median)',atom:100,median:8,color:'rgba(162,163,233,.7)'},
-    {label:'Gross Margin (ATOM 82% vs 72%)',atom:82,median:72,color:'rgba(162,163,233,.5)'},
-    {label:'NRR (ATOM 120% vs 110%)',atom:120,median:100,color:'rgba(105,106,172,.7)'},
-  ];
-  const container=document.getElementById('ueBenchBars');
-  metrics.forEach(m=>{
-    const row=document.createElement('div');row.className='prog-row';
-    row.innerHTML=`<div class="prog-label" style="min-width:260px;">${m.label}</div><div class="prog-track"><div class="prog-fill" style="width:0%;background:${m.color};" data-w="${m.atom}"><span style="opacity:.7">ATOM</span></div></div>`;
-    container.appendChild(row);
-  });
-  const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('.prog-fill').forEach(el=>{el.style.width=el.dataset.w+'%';});obs.unobserve(e.target);}});},{threshold:.2});
-  obs.observe(container);
+initBoard();renderBoard();
 })();
 </script>
 </body>
